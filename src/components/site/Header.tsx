@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/blog", label: "Blog" },
-  { to: "/quran", label: "Quran" },
-  { to: "/hadith", label: "Hadith" },
-  { to: "/history", label: "Islamic History" },
-  { to: "/lifestyle", label: "Lifestyle" },
+  { to: "/blog", label: "Research" },
+  { to: "/end-times", label: "End Times" },
+  { to: "/dajjal", label: "Dajjal Hub" },
+  { to: "/unseen", label: "Unseen World" },
+  { to: "/digital-addiction", label: "Digital" },
+  { to: "/resources", label: "Resources" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
@@ -31,19 +31,19 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-emerald text-emerald-foreground shadow-sm transition-transform group-hover:scale-105">
-            <span className="font-display text-lg font-semibold">ن</span>
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="grid h-9 w-9 place-items-center rounded-sm bg-ink text-ink-foreground border border-gold/40">
+            <span className="font-display text-base font-semibold text-gold">IL</span>
           </div>
           <div className="leading-tight">
-            <div className="font-display text-lg font-semibold text-foreground">The Light of Islam</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-gold">نُور الإسلام</div>
+            <div className="font-display text-lg font-semibold text-foreground tracking-tight">The Islamic Lens</div>
+            <div className="text-[9px] uppercase tracking-[0.3em] text-gold">Research · Reflection</div>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -72,10 +72,16 @@ export function Header() {
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
+          <Link
+            to="/contact"
+            className="hidden md:inline-flex items-center rounded-sm bg-emerald px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-foreground hover:brightness-110"
+          >
+            Subscribe
+          </Link>
           <button
             aria-label="Open menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 lg:hidden place-items-center rounded-full text-foreground/70 hover:bg-secondary"
+            className="grid h-9 w-9 xl:hidden place-items-center rounded-full text-foreground/70 hover:bg-secondary"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -83,7 +89,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-border/60 bg-background">
+        <nav className="xl:hidden border-t border-border/60 bg-background">
           <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
             {nav.map((item) => (
               <Link
