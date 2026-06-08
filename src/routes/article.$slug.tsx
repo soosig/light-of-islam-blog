@@ -62,7 +62,7 @@ function ArticlePage() {
           <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-ink-foreground/70">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-gradient-to-br from-emerald to-gold grid place-items-center text-xs font-display text-emerald-foreground">
-                {post.author.split(" ").map(s=>s[0]).slice(0,2).join("")}
+                {post.author.split(" ").map((s: string)=>s[0]).slice(0,2).join("")}
               </div>
               <div>
                 <div className="font-semibold text-ink-foreground">{post.author}</div>

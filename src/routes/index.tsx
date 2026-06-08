@@ -91,7 +91,7 @@ function Home() {
               <p className="mt-4 text-muted-foreground max-w-2xl">{featured.excerpt}</p>
               <div className="mt-6 flex items-center gap-3 text-sm">
                 <div className="h-9 w-9 rounded-full bg-gradient-to-br from-emerald to-gold grid place-items-center text-xs font-display text-emerald-foreground">
-                  {featured.author.split(" ").map(s=>s[0]).slice(0,2).join("")}
+                  {featured.author.split(" ").map((s: string)=>s[0]).slice(0,2).join("")}
                 </div>
                 <div>
                   <div className="font-semibold text-foreground">{featured.author}</div>
