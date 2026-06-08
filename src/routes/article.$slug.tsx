@@ -147,7 +147,7 @@ function ArticlePage() {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-2 pt-6 border-t border-border">
-              {post.tags.map((t) => (
+              {post.tags.map((t: string) => (
                 <span key={t} className="rounded-sm bg-secondary px-3 py-1 text-xs font-medium text-foreground/70">#{t}</span>
               ))}
             </div>
