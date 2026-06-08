@@ -9,39 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnseenRouteImport } from './routes/unseen'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as QuranRouteImport } from './routes/quran'
-import { Route as LifestyleRouteImport } from './routes/lifestyle'
-import { Route as HistoryRouteImport } from './routes/history'
-import { Route as HadithRouteImport } from './routes/hadith'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as EndTimesRouteImport } from './routes/end-times'
+import { Route as DigitalAddictionRouteImport } from './routes/digital-addiction'
+import { Route as DajjalRouteImport } from './routes/dajjal'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
 
+const UnseenRoute = UnseenRouteImport.update({
+  id: '/unseen',
+  path: '/unseen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuranRoute = QuranRouteImport.update({
-  id: '/quran',
-  path: '/quran',
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LifestyleRoute = LifestyleRouteImport.update({
-  id: '/lifestyle',
-  path: '/lifestyle',
+const EndTimesRoute = EndTimesRouteImport.update({
+  id: '/end-times',
+  path: '/end-times',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HistoryRoute = HistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
+const DigitalAddictionRoute = DigitalAddictionRouteImport.update({
+  id: '/digital-addiction',
+  path: '/digital-addiction',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HadithRoute = HadithRouteImport.update({
-  id: '/hadith',
-  path: '/hadith',
+const DajjalRoute = DajjalRouteImport.update({
+  id: '/dajjal',
+  path: '/dajjal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -64,28 +71,37 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticleSlugRoute = ArticleSlugRouteImport.update({
+  id: '/article/$slug',
+  path: '/article/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
-  '/hadith': typeof HadithRoute
-  '/history': typeof HistoryRoute
-  '/lifestyle': typeof LifestyleRoute
-  '/quran': typeof QuranRoute
+  '/dajjal': typeof DajjalRoute
+  '/digital-addiction': typeof DigitalAddictionRoute
+  '/end-times': typeof EndTimesRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unseen': typeof UnseenRoute
+  '/article/$slug': typeof ArticleSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
-  '/hadith': typeof HadithRoute
-  '/history': typeof HistoryRoute
-  '/lifestyle': typeof LifestyleRoute
-  '/quran': typeof QuranRoute
+  '/dajjal': typeof DajjalRoute
+  '/digital-addiction': typeof DigitalAddictionRoute
+  '/end-times': typeof EndTimesRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unseen': typeof UnseenRoute
+  '/article/$slug': typeof ArticleSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -93,11 +109,13 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
-  '/hadith': typeof HadithRoute
-  '/history': typeof HistoryRoute
-  '/lifestyle': typeof LifestyleRoute
-  '/quran': typeof QuranRoute
+  '/dajjal': typeof DajjalRoute
+  '/digital-addiction': typeof DigitalAddictionRoute
+  '/end-times': typeof EndTimesRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unseen': typeof UnseenRoute
+  '/article/$slug': typeof ArticleSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,33 +124,39 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
-    | '/hadith'
-    | '/history'
-    | '/lifestyle'
-    | '/quran'
+    | '/dajjal'
+    | '/digital-addiction'
+    | '/end-times'
+    | '/resources'
     | '/sitemap.xml'
+    | '/unseen'
+    | '/article/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/blog'
     | '/contact'
-    | '/hadith'
-    | '/history'
-    | '/lifestyle'
-    | '/quran'
+    | '/dajjal'
+    | '/digital-addiction'
+    | '/end-times'
+    | '/resources'
     | '/sitemap.xml'
+    | '/unseen'
+    | '/article/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/blog'
     | '/contact'
-    | '/hadith'
-    | '/history'
-    | '/lifestyle'
-    | '/quran'
+    | '/dajjal'
+    | '/digital-addiction'
+    | '/end-times'
+    | '/resources'
     | '/sitemap.xml'
+    | '/unseen'
+    | '/article/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -140,15 +164,24 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
-  HadithRoute: typeof HadithRoute
-  HistoryRoute: typeof HistoryRoute
-  LifestyleRoute: typeof LifestyleRoute
-  QuranRoute: typeof QuranRoute
+  DajjalRoute: typeof DajjalRoute
+  DigitalAddictionRoute: typeof DigitalAddictionRoute
+  EndTimesRoute: typeof EndTimesRoute
+  ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UnseenRoute: typeof UnseenRoute
+  ArticleSlugRoute: typeof ArticleSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unseen': {
+      id: '/unseen'
+      path: '/unseen'
+      fullPath: '/unseen'
+      preLoaderRoute: typeof UnseenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -156,32 +189,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran': {
-      id: '/quran'
-      path: '/quran'
-      fullPath: '/quran'
-      preLoaderRoute: typeof QuranRouteImport
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lifestyle': {
-      id: '/lifestyle'
-      path: '/lifestyle'
-      fullPath: '/lifestyle'
-      preLoaderRoute: typeof LifestyleRouteImport
+    '/end-times': {
+      id: '/end-times'
+      path: '/end-times'
+      fullPath: '/end-times'
+      preLoaderRoute: typeof EndTimesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/history': {
-      id: '/history'
-      path: '/history'
-      fullPath: '/history'
-      preLoaderRoute: typeof HistoryRouteImport
+    '/digital-addiction': {
+      id: '/digital-addiction'
+      path: '/digital-addiction'
+      fullPath: '/digital-addiction'
+      preLoaderRoute: typeof DigitalAddictionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hadith': {
-      id: '/hadith'
-      path: '/hadith'
-      fullPath: '/hadith'
-      preLoaderRoute: typeof HadithRouteImport
+    '/dajjal': {
+      id: '/dajjal'
+      path: '/dajjal'
+      fullPath: '/dajjal'
+      preLoaderRoute: typeof DajjalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -212,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/article/$slug': {
+      id: '/article/$slug'
+      path: '/article/$slug'
+      fullPath: '/article/$slug'
+      preLoaderRoute: typeof ArticleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -220,11 +260,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
-  HadithRoute: HadithRoute,
-  HistoryRoute: HistoryRoute,
-  LifestyleRoute: LifestyleRoute,
-  QuranRoute: QuranRoute,
+  DajjalRoute: DajjalRoute,
+  DigitalAddictionRoute: DigitalAddictionRoute,
+  EndTimesRoute: EndTimesRoute,
+  ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UnseenRoute: UnseenRoute,
+  ArticleSlugRoute: ArticleSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

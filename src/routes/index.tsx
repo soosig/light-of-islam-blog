@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
-import heroPattern from "@/assets/hero-pattern.jpg";
-import { categories, featured, latestPosts, verseOfTheDay } from "@/lib/blog-data";
+import { ArrowRight, BookOpen, Clock, Flame, TrendingUp } from "lucide-react";
+import darkPattern from "@/assets/dark-pattern.jpg";
+import { categories, featured, hadithSpotlight, latestPosts, posts, trending, verseOfTheDay } from "@/lib/blog-data";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { Newsletter } from "@/components/site/Newsletter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Light of Islam — Authentic Quran, Hadith & Reflections" },
-      { name: "description", content: "Discover authentic Islamic knowledge — Tafsir, Hadith studies, Seerah, and reflections that illuminate the path of every seeker." },
-      { property: "og:title", content: "The Light of Islam" },
-      { property: "og:description", content: "Authentic Islamic knowledge for the modern Muslim." },
+      { title: "The Islamic Lens — Research on Modernity Through Quran & Sunnah" },
+      { name: "description", content: "A premium research platform analyzing modern society, technology, media, ideologies and end-times topics through authentic Islamic sources." },
+      { property: "og:title", content: "The Islamic Lens" },
+      { property: "og:description", content: "Research on modernity through Quran and Sunnah." },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -22,123 +22,196 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-ink text-ink-foreground">
         <div
-          className="absolute inset-0 opacity-[0.08]"
-          style={{
-            backgroundImage: `url(${heroPattern})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+          className="absolute inset-0 opacity-30"
+          style={{ backgroundImage: `url(${darkPattern})`, backgroundSize: "cover", backgroundPosition: "center" }}
           aria-hidden
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background" aria-hidden />
-        <div className="relative mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28 lg:py-36 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-emerald">
-            <Sparkles className="h-3.5 w-3.5" /> Verse of Reflection
-          </div>
-          <p className="font-arabic mt-8 text-4xl sm:text-5xl lg:text-6xl text-emerald leading-loose">
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink" aria-hidden />
+        <div className="relative mx-auto max-w-5xl px-4 py-24 sm:py-32 lg:py-40 text-center">
+          <p className="section-heading justify-center">Verse of Reflection</p>
+          <p className="font-arabic mt-8 text-3xl sm:text-4xl lg:text-5xl text-gold leading-loose">
             {verseOfTheDay.arabic}
           </p>
-          <p className="mt-6 mx-auto max-w-2xl font-display text-xl sm:text-2xl text-foreground/85 italic">
+          <p className="mt-6 mx-auto max-w-3xl font-display text-xl sm:text-2xl text-ink-foreground/90 italic">
             “{verseOfTheDay.translation}”
           </p>
           <p className="mt-3 text-sm text-gold tracking-wider">— {verseOfTheDay.reference}</p>
 
-          <h1 className="mt-12 font-display text-4xl sm:text-5xl lg:text-6xl text-foreground">
-            Illuminate your heart with <span className="gold-gradient-text">timeless wisdom</span>
+          <div className="ornament-divider mt-14 text-xs">EST. 1446 AH</div>
+
+          <h1 className="mt-8 font-display text-5xl sm:text-6xl lg:text-7xl text-ink-foreground leading-[1.05]">
+            Modernity, examined through<br />
+            <span className="gold-text italic">the lens of revelation.</span>
           </h1>
-          <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-muted-foreground">
-            A digital sanctuary for authentic Islamic knowledge — sharing the timeless teachings of
-            the Quran and the Sunnah of Prophet Muhammad ﷺ.
+          <p className="mt-6 mx-auto max-w-2xl text-base sm:text-lg text-ink-foreground/75">
+            Long-form research and reflection on technology, media, ideology, the unseen world, and
+            the great trial of our time — grounded entirely in Quran and authentic Sunnah.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald px-6 py-3 text-sm font-semibold text-emerald-foreground shadow-md hover:brightness-110 transition"
+              className="inline-flex items-center gap-2 rounded-sm bg-gold px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-gold-foreground hover:brightness-110 transition"
             >
-              Explore Articles <ArrowRight className="h-4 w-4" />
+              Read the Research <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald/30 px-6 py-3 text-sm font-semibold text-emerald hover:bg-emerald/5 transition"
+              to="/end-times"
+              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-gold hover:bg-gold/10 transition"
             >
-              Learn About Islam
+              End Times Library
             </Link>
           </div>
         </div>
       </section>
 
-      {/* FEATURED ARTICLE */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="ornament-divider text-sm uppercase tracking-[0.3em]">Featured</div>
-        <article className="mt-8 grid gap-8 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-2">
-          <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
-            <img src={featured.image} alt={featured.title} className="h-full w-full object-cover" width={1280} height={896} />
-          </div>
-          <div className="flex flex-col justify-center p-8 sm:p-12">
-            <span className="inline-block w-fit rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald">
-              {featured.category}
-            </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl text-foreground leading-tight">
-              {featured.title}
-            </h2>
-            <p className="mt-4 text-muted-foreground">{featured.excerpt}</p>
-            <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">{featured.author}</span>
-              <span>•</span>
-              <span>{featured.date}</span>
-              <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {featured.readTime} min</span>
-            </div>
-            <Link
-              to="/blog"
-              className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-emerald hover:text-gold transition"
-            >
-              Read full article <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </article>
-      </section>
-
-      {/* LATEST */}
+      {/* FEATURED + TRENDING */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-20">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-gold">Latest</p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl">Recent Reflections</h2>
-          </div>
-          <Link to="/blog" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-emerald hover:text-gold">
-            View all <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {latestPosts.map((p) => (
-            <ArticleCard key={p.slug} post={p} />
-          ))}
+        <div className="grid gap-10 lg:grid-cols-3">
+          <article className="lg:col-span-2 group relative overflow-hidden rounded-lg border border-border bg-card">
+            <Link to="/article/$slug" params={{ slug: featured.slug }}>
+              <div className="aspect-[16/10] overflow-hidden">
+                <img src={featured.image} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+            </Link>
+            <div className="p-8 sm:p-10">
+              <div className="flex items-center gap-3 text-xs uppercase tracking-wider">
+                <span className="rounded-sm bg-gold px-2 py-1 font-bold text-gold-foreground">Featured</span>
+                <span className="font-semibold text-emerald">{featured.category}</span>
+                <span className="text-muted-foreground flex items-center gap-1 normal-case tracking-normal">
+                  <Clock className="h-3 w-3" /> {featured.readTime} min
+                </span>
+              </div>
+              <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                <Link to="/article/$slug" params={{ slug: featured.slug }} className="hover:text-emerald">
+                  {featured.title}
+                </Link>
+              </h2>
+              <p className="mt-4 text-muted-foreground max-w-2xl">{featured.excerpt}</p>
+              <div className="mt-6 flex items-center gap-3 text-sm">
+                <div className="h-9 w-9 rounded-full bg-gradient-to-br from-emerald to-gold grid place-items-center text-xs font-display text-emerald-foreground">
+                  {featured.author.split(" ").map((s: string)=>s[0]).slice(0,2).join("")}
+                </div>
+                <div>
+                  <div className="font-semibold text-foreground">{featured.author}</div>
+                  <div className="text-xs text-muted-foreground">{featured.authorRole} · {featured.date}</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside className="rounded-lg border border-border bg-card p-6">
+            <div className="flex items-center gap-2 text-gold">
+              <TrendingUp className="h-4 w-4" />
+              <p className="text-xs uppercase tracking-[0.3em] font-semibold">Trending Now</p>
+            </div>
+            <ol className="mt-6 space-y-5">
+              {trending.slice(0, 4).map((p, i) => (
+                <li key={p.slug} className="flex gap-4">
+                  <span className="font-display text-3xl text-gold/40 leading-none w-8">{String(i + 1).padStart(2, "0")}</span>
+                  <Link to="/article/$slug" params={{ slug: p.slug }} className="group">
+                    <p className="text-[10px] uppercase tracking-wider text-emerald font-semibold">{p.category}</p>
+                    <h3 className="mt-1 font-display text-base leading-snug text-foreground group-hover:text-emerald">
+                      {p.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted-foreground">{p.readTime} min read · {p.author}</p>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </div>
       </section>
 
       {/* CATEGORIES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">Browse</p>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl">Popular Categories</h2>
-          <p className="mt-3 mx-auto max-w-xl text-muted-foreground">
-            Explore topics that nurture the mind, soul and community.
-          </p>
+        <div className="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <p className="section-heading">Research Categories</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Where we focus our lens</h2>
+          </div>
+          <Link to="/blog" className="text-sm font-semibold text-emerald hover:text-gold inline-flex items-center gap-1">
+            View all <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c) => (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.slice(0, 6).map((c) => (
             <Link
               key={c.slug}
               to="/blog"
-              className="group flex items-center justify-between rounded-xl border border-border bg-card p-5 hover:border-gold hover:shadow-md transition"
+              className="group flex flex-col rounded-lg border border-border bg-card p-6 card-hover hover:border-gold/50"
             >
-              <div>
-                <div className="font-display text-lg text-foreground group-hover:text-emerald">{c.name}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{c.count} articles</div>
-              </div>
-              <BookOpen className="h-5 w-5 text-gold opacity-60 group-hover:opacity-100" />
+              <BookOpen className="h-5 w-5 text-gold" />
+              <h3 className="mt-4 font-display text-xl text-foreground group-hover:text-emerald">{c.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{c.desc}</p>
+              <div className="mt-4 text-xs uppercase tracking-wider text-gold font-semibold">{c.count} articles →</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* QURAN & HADITH SPOTLIGHT */}
+      <section className="mt-24 bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+          <div className="text-center">
+            <p className="section-heading justify-center">Spotlight</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">From the Wellsprings</h2>
+            <p className="mt-3 mx-auto max-w-xl text-ink-foreground/70">
+              Every essay we publish returns to the source — the Quran and the authentic Sunnah.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div className="rounded-lg border border-gold/20 bg-ink-foreground/[0.03] p-8">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-gold font-semibold">From the Quran</p>
+              <p className="font-arabic mt-6 text-3xl text-gold leading-loose">{verseOfTheDay.arabic}</p>
+              <p className="mt-5 font-display text-lg italic text-ink-foreground/85">“{verseOfTheDay.translation}”</p>
+              <p className="mt-3 text-xs text-gold tracking-wider">— {verseOfTheDay.reference}</p>
+            </div>
+            <div className="rounded-lg border border-gold/20 bg-ink-foreground/[0.03] p-8">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-gold font-semibold">From the Sunnah</p>
+              <p className="font-arabic mt-6 text-3xl text-gold leading-loose">{hadithSpotlight.arabic}</p>
+              <p className="mt-5 font-display text-lg italic text-ink-foreground/85">“{hadithSpotlight.translation}”</p>
+              <p className="mt-3 text-xs text-gold tracking-wider">— {hadithSpotlight.narrator}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LATEST RESEARCH */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-24">
+        <div className="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <p className="section-heading">Latest Research</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Recent Essays</h2>
+          </div>
+          <Link to="/blog" className="text-sm font-semibold text-emerald hover:text-gold inline-flex items-center gap-1">
+            All research <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {latestPosts.map((p) => <ArticleCard key={p.slug} post={p} />)}
+        </div>
+      </section>
+
+      {/* SPECIAL SECTIONS */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-24">
+        <p className="section-heading">Special Sections</p>
+        <h2 className="mt-3 font-display text-3xl sm:text-4xl">Dedicated Research Hubs</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            { to: "/end-times", title: "End Times Library", desc: "The major and minor signs of the Hour.", icon: Flame },
+            { to: "/dajjal", title: "Dajjal Research Hub", desc: "The great deception, mapped to today.", icon: TrendingUp },
+            { to: "/unseen", title: "Unseen World", desc: "Jinn, sihr and the realm beyond sight.", icon: BookOpen },
+            { to: "/digital-addiction", title: "Digital Awareness", desc: "Reclaiming the heart from the scroll.", icon: Clock },
+          ].map((s) => (
+            <Link key={s.to} to={s.to} className="group relative overflow-hidden rounded-lg border border-border bg-ink text-ink-foreground p-6 card-hover">
+              <s.icon className="h-6 w-6 text-gold" />
+              <h3 className="mt-4 font-display text-xl">{s.title}</h3>
+              <p className="mt-2 text-sm text-ink-foreground/65">{s.desc}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs uppercase tracking-wider text-gold font-semibold">
+                Explore <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
+              </span>
             </Link>
           ))}
         </div>
@@ -150,22 +223,17 @@ function Home() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-24 mb-8">
-        <div className="rounded-2xl border border-border bg-card p-10 sm:p-14 text-center">
-          <p className="font-arabic text-3xl text-gold">ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ</p>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl">New to Islam? Begin your journey here.</h2>
-          <p className="mt-3 mx-auto max-w-xl text-muted-foreground">
-            Whether you're curious, seeking, or already on the path — our guides walk with you,
-            step by step.
-          </p>
-          <Link
-            to="/about"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald px-6 py-3 text-sm font-semibold text-emerald-foreground hover:brightness-110"
-          >
-            Start Learning <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 mt-24 mb-12 text-center">
+        <p className="font-arabic text-3xl text-gold">قُلْ هَـٰذِهِۦ سَبِيلِىٓ أَدْعُوٓا۟ إِلَى ٱللَّهِ عَلَىٰ بَصِيرَةٍ</p>
+        <h2 className="mt-6 font-display text-3xl sm:text-4xl">Read with clarity. Live with purpose.</h2>
+        <p className="mt-4 text-muted-foreground">
+          Join thousands of readers — students, researchers and seekers — who are re-examining
+          modernity with the eyes of revelation.
+        </p>
       </section>
     </>
   );
 }
+
+// Keep posts referenced to satisfy unused imports lint if any
+export const _posts = posts;
