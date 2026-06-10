@@ -1,8 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ArticleCard } from "@/components/site/ArticleCard";
-import { categories, posts } from "@/lib/blog-data";
+import { categories } from "@/lib/blog-data";
+import type { Post } from "@/lib/blog-data";
+import { supabase } from "@/integrations/supabase/client";
+
+import quranImg from "@/assets/quran.jpg";
+import mosqueImg from "@/assets/mosque.jpg";
+import calligraphyImg from "@/assets/calligraphy.jpg";
+import historyImg from "@/assets/history.jpg";
+import prayerImg from "@/assets/prayer.jpg";
+import endTimesImg from "@/assets/end-times.jpg";
+import digitalImg from "@/assets/digital.jpg";
+import unseenImg from "@/assets/unseen.jpg";
+import transhumanismImg from "@/assets/transhumanism.jpg";
+import changingCreationImg from "@/assets/changing-creation.jpg";
+import pornographyImg from "@/assets/pornography.jpg";
+import educationImg from "@/assets/education.jpg";
+
+const imageMap: Record<string, string> = {
+  "quran.jpg": quranImg,
+  "mosque.jpg": mosqueImg,
+  "calligraphy.jpg": calligraphyImg,
+  "history.jpg": historyImg,
+  "prayer.jpg": prayerImg,
+  "end-times.jpg": endTimesImg,
+  "digital.jpg": digitalImg,
+  "unseen.jpg": unseenImg,
+  "transhumanism.jpg": transhumanismImg,
+  "changing-creation.jpg": changingCreationImg,
+  "pornography.jpg": pornographyImg,
+  "education.jpg": educationImg,
+};
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -17,9 +48,59 @@ export const Route = createFileRoute("/blog")({
   component: BlogPage,
 });
 
+type PostRow = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  category_slug: string;
+  author: string;
+  author_role: string | null;
+  image: string | null;
+  tags: string[] | null;
+  read_time: number;
+  featured: boolean;
+  trending: boolean;
+  published_at: string | null;
+};
+
+function rowToPost(r: PostRow): Post {
+  const img = (r.image && imageMap[r.image]) || quranImg;
+  return {
+    slug: r.slug,
+    title: r.title,
+    excerpt: r.excerpt,
+    category: r.category,
+    categorySlug: r.category_slug,
+    author: r.author,
+    authorRole: r.author_role ?? "",
+    date: r.published_at
+      ? new Date(r.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+      : "",
+    readTime: r.read_time,
+    image: img,
+    tags: r.tags ?? [],
+    featured: r.featured,
+    trending: r.trending,
+  };
+}
+
 function BlogPage() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string | null>(null);
+
+  const { data: posts = [], isLoading, error } = useQuery({
+    queryKey: ["posts", "published"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("posts")
+        .select("slug,title,excerpt,category,category_slug,author,author_role,image,tags,read_time,featured,trending,published_at")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false });
+      if (error) throw error;
+      return (data as PostRow[]).map(rowToPost);
+    },
+  });
 
   const filtered = useMemo(() => {
     return posts.filter((p) => {
@@ -29,7 +110,7 @@ function BlogPage() {
       const matchC = active ? p.categorySlug === active : true;
       return matchQ && matchC;
     });
-  }, [query, active]);
+  }, [posts, query, active]);
 
   return (
     <>
@@ -78,11 +159,22 @@ function BlogPage() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => <ArticleCard key={p.slug} post={p} />)}
-        </div>
-        {filtered.length === 0 && (
-          <p className="mt-16 text-center text-muted-foreground">No articles match your search.</p>
+        {isLoading && (
+          <p className="mt-16 text-center text-muted-foreground">Loading articles…</p>
+        )}
+        {error && (
+          <p className="mt-16 text-center text-destructive">Failed to load articles.</p>
+        )}
+
+        {!isLoading && !error && (
+          <>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((p) => <ArticleCard key={p.slug} post={p} />)}
+            </div>
+            {filtered.length === 0 && (
+              <p className="mt-16 text-center text-muted-foreground">No articles match your search.</p>
+            )}
+          </>
         )}
       </section>
     </>
