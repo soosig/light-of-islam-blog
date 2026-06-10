@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Clock, Flame, TrendingUp } from "lucide-react";
 import darkPattern from "@/assets/dark-pattern.jpg";
-import quranImg from "@/assets/quran.jpg";
+import booksImg from "@/assets/research-books.jpg";
 import { categories, featured, hadithSpotlight, latestPosts, posts, trending, verseOfTheDay } from "@/lib/blog-data";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { Newsletter } from "@/components/site/Newsletter";
