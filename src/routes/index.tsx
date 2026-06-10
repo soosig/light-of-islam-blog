@@ -224,8 +224,7 @@ function Home() {
 
       {/* CTA */}
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 mt-24 mb-12 text-center">
-        <p className="font-arabic text-3xl text-gold">قُلْ هَـٰذِهِۦ سَبِيلِىٓ أَدْعُوٓا۟ إِلَى ٱللَّهِ عَلَىٰ بَصِيرَةٍ</p>
-        <h2 className="mt-6 font-display text-3xl sm:text-4xl">Read with clarity. Live with purpose.</h2>
+        <h2 className="font-display text-3xl sm:text-4xl">Read with clarity. Live with purpose.</h2>
         <p className="mt-4 text-muted-foreground">
           Join thousands of readers — students, researchers and seekers — who are re-examining
           modernity with the eyes of revelation.
