@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      posts: {
+        Row: {
+          author: string
+          author_role: string | null
+          category: string
+          category_slug: string
+          created_at: string
+          excerpt: string
+          featured: boolean
+          id: string
+          image: string | null
+          is_published: boolean
+          published_at: string | null
+          read_time: number
+          slug: string
+          tags: string[]
+          title: string
+          trending: boolean
+          updated_at: string
+        }
+        Insert: {
+          author: string
+          author_role?: string | null
+          category: string
+          category_slug: string
+          created_at?: string
+          excerpt: string
+          featured?: boolean
+          id?: string
+          image?: string | null
+          is_published?: boolean
+          published_at?: string | null
+          read_time?: number
+          slug: string
+          tags?: string[]
+          title: string
+          trending?: boolean
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          author_role?: string | null
+          category?: string
+          category_slug?: string
+          created_at?: string
+          excerpt?: string
+          featured?: boolean
+          id?: string
+          image?: string | null
+          is_published?: boolean
+          published_at?: string | null
+          read_time?: number
+          slug?: string
+          tags?: string[]
+          title?: string
+          trending?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
