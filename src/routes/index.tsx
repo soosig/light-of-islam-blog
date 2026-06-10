@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Clock, Flame, TrendingUp } from "lucide-react";
 import darkPattern from "@/assets/dark-pattern.jpg";
+import quranImg from "@/assets/quran.jpg";
 import { categories, featured, hadithSpotlight, latestPosts, posts, trending, verseOfTheDay } from "@/lib/blog-data";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { Newsletter } from "@/components/site/Newsletter";
@@ -224,6 +225,9 @@ function Home() {
 
       {/* CTA */}
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 mt-24 mb-12 text-center">
+        <div className="mx-auto mb-8 w-full max-w-md overflow-hidden rounded-lg border border-gold/20 shadow-lg">
+          <img src={quranImg} alt="Open Quran with warm theIslamicLens Blog" className="h-48 w-full object-cover" />
+        </div>
         <h2 className="font-display text-3xl sm:text-4xl">Read with clarity. Live with purpose.</h2>
         <p className="mt-4 text-muted-foreground">
           Join thousands of readers — students, researchers and seekers — who are re-examining
