@@ -76,9 +76,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-ink-foreground/10">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 text-xs text-ink-foreground/60 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 text-xs text-ink-foreground/60 text-center">
           <p>© {new Date().getFullYear()} The Islamic Lens. All rights reserved.</p>
-          <p className="font-arabic text-base text-gold">وَٱللَّهُ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ</p>
         </div>
       </div>
     </footer>
