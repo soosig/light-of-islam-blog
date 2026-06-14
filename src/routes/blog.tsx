@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ArticleCard } from "@/components/site/ArticleCard";
-import { categories } from "@/lib/blog-data";
 import type { Post } from "@/lib/blog-data";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -112,6 +111,18 @@ function BlogPage() {
     });
   }, [posts, query, active]);
 
+  const categoryChips = useMemo(() => {
+    const map = new Map<string, { slug: string; name: string; count: number }>();
+    for (const p of posts) {
+      const existing = map.get(p.categorySlug);
+      if (existing) existing.count++;
+      else map.set(p.categorySlug, { slug: p.categorySlug, name: p.category, count: 1 });
+    }
+    return Array.from(map.values()).sort(
+      (a, b) => b.count - a.count || a.name.localeCompare(b.name)
+    );
+  }, [posts]);
+
   return (
     <>
       <section className="border-b border-border bg-ink text-ink-foreground">
@@ -144,7 +155,7 @@ function BlogPage() {
           >
             All
           </button>
-          {categories.map((c) => (
+          {categoryChips.map((c) => (
             <button
               key={c.slug}
               onClick={() => setActive(c.slug)}
@@ -154,7 +165,7 @@ function BlogPage() {
                   : "bg-secondary text-foreground/70 hover:bg-secondary/70"
               }`}
             >
-              {c.name}
+              {c.name} ({c.count})
             </button>
           ))}
         </div>
