@@ -20,6 +20,7 @@ export type Database = {
           author_role: string | null
           category: string
           category_slug: string
+          content: string
           created_at: string
           excerpt: string
           featured: boolean
@@ -39,6 +40,7 @@ export type Database = {
           author_role?: string | null
           category: string
           category_slug: string
+          content?: string
           created_at?: string
           excerpt: string
           featured?: boolean
@@ -58,6 +60,7 @@ export type Database = {
           author_role?: string | null
           category?: string
           category_slug?: string
+          content?: string
           created_at?: string
           excerpt?: string
           featured?: boolean

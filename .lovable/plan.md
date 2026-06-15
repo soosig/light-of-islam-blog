@@ -1,63 +1,46 @@
 ## Goal
-Replace the hardcoded `categories` list on `/blog` with chips derived from the live `posts` table, sorted by post count (descending).
 
-## Current `posts` table schema
-| Column | Type | Notes |
-|---|---|---|
-| `id` | uuid | PK, default `gen_random_uuid()` |
-| `slug` | text | not null |
-| `title` | text | not null |
-| `excerpt` | text | not null |
-| `category` | text | not null (display name) |
-| `category_slug` | text | not null (filter key) |
-| `author` | text | not null |
-| `author_role` | text | nullable |
-| `image` | text | nullable (filename) |
-| `tags` | text[] | default `'{}'` |
-| `read_time` | integer | default 5 |
-| `featured` | boolean | default false |
-| `trending` | boolean | default false |
-| `is_published` | boolean | default false |
-| `published_at` | timestamptz | nullable |
-| `created_at` | timestamptz | default `now()` |
-| `updated_at` | timestamptz | default `now()` |
+Run the uploaded SQL (Batch 1: 10 posts from Blog.docx) against the database.
 
-RLS: enabled. One policy: anyone can `SELECT` where `is_published = true`.
+## Blocker found
 
-## Categories currently in the DB (7, sorted by count desc)
-| category (display) | category_slug | count |
-|---|---|---|
-| Dajjal & End Times | `end-times` | 2 |
-| Modern Ideologies | `ideologies` | 2 |
-| Shaytan & His Deceptions | `shaytan` | 2 |
-| Social Media & Digital Addiction | `digital` | 2 |
-| Technology & Society | `technology` | 2 |
-| Islamic Psychology | `psychology` | 1 |
-| Jinn, Sihr & The Unseen | `unseen` | 1 |
+The uploaded SQL inserts into a `content` column, but the current `posts` table has no such column (see schema: `excerpt` exists, no `content`). Running the inserts as-is would fail with `column "content" of relation "posts" does not exist`.
 
-## Hardcoded-only slugs (no posts in DB)
-From `src/lib/blog-data.ts` lines 40–49:
-| slug | display name (hardcoded) |
-|---|---|
-| `aqidah` | Aqidah & Belief |
-| `media` | Media & Entertainment |
-| `warfare` | Spiritual Warfare |
+Also: these are `INSERT` statements (data, not schema), so they should not be run via the migration tool. Per project rules, schema changes use migrations; data changes use the insert tool.
 
-These three will disappear from the chip row once chips are derived from the DB (no posts → no chip). They'll automatically reappear if/when a post with that `category_slug` is published.
+## Plan
 
-## Implementation plan
+### Step 1 — Schema migration: add `content` column
 
-1. **Derive chips from the existing `posts` query** in `src/routes/blog.tsx`. Already fetched via `useSuspenseQuery`, so no new server fn / query needed.
-   - Compute `categoryChips` with `useMemo`: group posts by `category_slug`, capture display `category` + count, sort by `count` desc, then alphabetical by `name` as tiebreaker.
-   - Shape: `{ slug, name, count }[]`.
+Add a long-form body column to `posts`:
 
-2. **Render chips** by mapping over `categoryChips` instead of the imported `categories`. Keep the existing "All" chip first. Filter behavior (matching `category_slug`) is unchanged.
+```sql
+ALTER TABLE public.posts
+  ADD COLUMN IF NOT EXISTS content text NOT NULL DEFAULT '';
+```
 
-3. **Description text**: the current chips show `name` + count. The hardcoded `desc` field isn't used in the chip UI itself (only used elsewhere if at all — will verify in build step). If `desc` is rendered, fall back to omitting it for DB-derived chips since the table has no description column. (No schema change requested.)
+`NOT NULL DEFAULT ''` keeps the 10 existing rows valid (they get an empty body, which you can fill later). No GRANT/RLS changes needed — column inherits the existing table grants and the "Anyone can read published posts" policy.
 
-4. **Leave `src/lib/blog-data.ts` untouched** — other parts of the codebase may still import `categories` for unrelated screens. Only `/blog` switches to the dynamic list.
+### Step 2 — Insert the 10 posts (data operation)
 
-## Out of scope
-- Adding a `description` column to `posts`.
-- Backfilling posts for `aqidah` / `media` / `warfare`.
-- Touching any non-blog page that imports `categories`.
+Run the uploaded file's 10 `INSERT` statements via the insert tool (not migration). All 10 rows use:
+- `author`: `Hamza Nasir`
+- `category` / `category_slug`: either `Aqidah & Belief` / `aqidah` (6 rows) or `Modern Ideologies` / `ideologies` (4 rows)
+- `is_published`: true, with a `published_at` timestamp
+
+Note: `aqidah` was previously one of the "hardcoded-only" slugs with zero posts. After insert it will appear as a real chip on `/blog` (the chips are now derived dynamically from the DB).
+
+### Step 3 — Verify
+
+After insert, query row count and per-category counts to confirm all 10 landed and the chip row on `/blog` will reflect them.
+
+### Out of scope
+
+- Rendering the new `content` field on the post detail page (not requested — ask in a follow-up if you want it wired into the UI now).
+- Backfilling `image`, `tags`, `featured`, `trending`, `author_role` for these posts.
+- Batches 2+ (only Batch 1 was provided).
+
+## Confirm before I proceed
+
+1. OK to add `content text NOT NULL DEFAULT ''` to `posts`? (Alternative: make it nullable.)
+2. Should I also update the post detail route to render `content` (markdown) in the same turn, or leave that for later?
