@@ -4,6 +4,7 @@ import { Clock, Facebook, Link2, Linkedin, MessageCircle, Twitter } from "lucide
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArticleCard } from "@/components/site/ArticleCard";
+import { PostCover } from "@/components/site/PostCover";
 import type { Post } from "@/lib/blog-data";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -168,7 +169,7 @@ function ArticlePage() {
           </div>
         </div>
         <div className="mx-auto max-w-5xl">
-          <img src={post.image} alt={post.title} className="w-full aspect-[16/9] object-cover" />
+          <PostCover slug={post.slug} title={post.title} className="w-full aspect-[16/9] object-cover" />
         </div>
       </section>
 

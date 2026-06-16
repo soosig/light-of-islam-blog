@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Clock } from "lucide-react";
 import type { Post } from "@/lib/blog-data";
+import { PostCover } from "@/components/site/PostCover";
 
 export function ArticleCard({ post, variant = "default" }: { post: Post; variant?: "default" | "compact" }) {
   if (variant === "compact") {
@@ -10,7 +11,7 @@ export function ArticleCard({ post, variant = "default" }: { post: Post; variant
         params={{ slug: post.slug }}
         className="group flex gap-4 items-start"
       >
-        <img src={post.image} alt="" loading="lazy" className="h-20 w-24 flex-shrink-0 rounded object-cover" />
+        <PostCover slug={post.slug} title={post.title} className="h-20 w-24 flex-shrink-0 rounded object-cover" />
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-wider text-gold font-semibold">{post.category}</p>
           <h3 className="mt-1 font-display text-base leading-snug text-foreground group-hover:text-emerald line-clamp-2">
@@ -25,10 +26,9 @@ export function ArticleCard({ post, variant = "default" }: { post: Post; variant
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card card-hover">
       <Link to="/article/$slug" params={{ slug: post.slug }} className="block aspect-[16/10] overflow-hidden bg-secondary">
-        <img
-          src={post.image}
-          alt={post.title}
-          loading="lazy"
+        <PostCover
+          slug={post.slug}
+          title={post.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </Link>
