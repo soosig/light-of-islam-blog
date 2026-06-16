@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Clock } from "lucide-react";
 import type { Post } from "@/lib/blog-data";
+import { PostCover } from "@/components/site/PostCover";
 
 export function ArticleCard({ post, variant = "default" }: { post: Post; variant?: "default" | "compact" }) {
   if (variant === "compact") {
