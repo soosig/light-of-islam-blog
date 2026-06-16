@@ -169,7 +169,7 @@ function ArticlePage() {
           </div>
         </div>
         <div className="mx-auto max-w-5xl">
-          <img src={post.image} alt={post.title} className="w-full aspect-[16/9] object-cover" />
+          <PostCover slug={post.slug} title={post.title} className="w-full aspect-[16/9] object-cover" />
         </div>
       </section>
 
