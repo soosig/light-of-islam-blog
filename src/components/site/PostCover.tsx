@@ -1,3 +1,4 @@
+import React from "react";
 /**
  * PostCover — inline SVG cover illustration for blog posts.
  * Pure geometric / nature-abstract, Islamic-art inspired.
@@ -167,7 +168,7 @@ function Floral({ p }: { p: Palette }) {
 
 function Tree({ p }: { p: Palette }) {
   // branching fractal-ish lines
-  const branches: JSX.Element[] = [];
+  const branches: React.ReactElement[] = [];
   let id = 0;
   const draw = (x: number, y: number, ang: number, len: number, depth: number) => {
     if (depth === 0 || len < 4) return;
@@ -332,7 +333,7 @@ function Rosette({ p }: { p: Palette }) {
 }
 
 function Labyrinth({ p }: { p: Palette }) {
-  const lines: JSX.Element[] = [];
+  const lines: React.ReactElement[] = [];
   for (let i = 0; i < 8; i++) {
     const inset = 10 + i * 10;
     lines.push(
@@ -435,7 +436,7 @@ function Octagon({ p }: { p: Palette }) {
 
 function StarPattern({ p }: { p: Palette }) {
   // tiled 8-point stars (default)
-  const stars: JSX.Element[] = [];
+  const stars: React.ReactElement[] = [];
   let k = 0;
   for (let y = 30; y <= 180; y += 50) {
     for (let x = 30; x <= 300; x += 50) {
@@ -451,7 +452,7 @@ function StarPattern({ p }: { p: Palette }) {
   );
 }
 
-const RENDERERS: Record<Theme, (p: { p: Palette }) => JSX.Element> = {
+const RENDERERS: Record<Theme, (p: { p: Palette }) => React.ReactElement> = {
   universe: Universe,
   floral: Floral,
   tree: Tree,
