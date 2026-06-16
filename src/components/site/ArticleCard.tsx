@@ -26,10 +26,9 @@ export function ArticleCard({ post, variant = "default" }: { post: Post; variant
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card card-hover">
       <Link to="/article/$slug" params={{ slug: post.slug }} className="block aspect-[16/10] overflow-hidden bg-secondary">
-        <img
-          src={post.image}
-          alt={post.title}
-          loading="lazy"
+        <PostCover
+          slug={post.slug}
+          title={post.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </Link>
