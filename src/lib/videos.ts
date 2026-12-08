@@ -84,13 +84,16 @@ const slugify = (s: string) =>
     .slice(0, 70)
     .replace(/-+$/, "");
 
-/** First paragraph of a YouTube description, trimmed for cards. */
+/**
+ * First real paragraph of a YouTube description, trimmed for cards. Skips
+ * short label lines such as "📝 Description".
+ */
 function shortDescription(text: string) {
-  const first =
-    text
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .find(Boolean) ?? "";
+  const paras = text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const first = paras.find((p) => p.length >= 40) ?? paras[0] ?? "";
   const line = first.replace(/\s+/g, " ");
   return line.length > 220 ? `${line.slice(0, 217).replace(/\s+\S*$/, "")}…` : line;
 }

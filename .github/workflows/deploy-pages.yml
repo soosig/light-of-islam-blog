@@ -10,7 +10,8 @@ on:
     - cron: "0 3 * * *"
 
 permissions:
-  contents: read
+  # write: the daily run commits newly found YouTube videos to the repository.
+  contents: write
   pages: write
   id-token: write
 
@@ -38,10 +39,25 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Reads the channel's public feed into src/content/youtube-feed.json.
-      # If YouTube is unreachable the build continues with the saved list.
+      # Merges the channel's newest uploads into src/content/youtube-feed.json
+      # (the full list of videos). If YouTube is unreachable the build
+      # continues with the saved list.
       - name: Fetch YouTube videos
         run: node scripts/fetch-youtube-feed.mjs
+
+      # The feed only covers the latest 15 uploads, so new ones are saved to
+      # the repository to keep them once they roll off the feed. A push made
+      # with the workflow's own token does not start another deploy.
+      - name: Save new videos
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet -- src/content/youtube-feed.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/content/youtube-feed.json
+            git commit -m "Add new YouTube videos"
+            git push || echo "Could not save new videos; they will be found again next run."
+          fi
 
       - name: Configure Pages
         id: pages
