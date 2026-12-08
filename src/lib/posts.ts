@@ -4,12 +4,15 @@
  * The database (Supabase `posts` table) is the source of truth. The few
  * articles in src/lib/blog-data.ts were written before the database existed:
  * they are merged in when the database has no row for their slug, and they
- * keep the site readable if the database cannot be reached.
+ * keep the site readable if the database cannot be reached. Essays imported
+ * from the earlier Wix blog are merged the same way.
  */
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { AUTHOR } from "@/content/site";
 import { posts as localPosts, type ContentBlock } from "@/lib/blog-data";
+import { topicInfo } from "@/content/topics";
+import wixPosts from "@/content/wix-posts.json";
 
 import quranImg from "@/assets/quran.jpg";
 import mosqueImg from "@/assets/mosque.jpg";
@@ -122,6 +125,40 @@ const local: Article[] = localPosts.map((p) => {
     body: p.body,
   };
 });
+
+/**
+ * Essays from Hamza's earlier blog (hn777000.wixsite.com), imported as
+ * markdown in src/content/wix-posts.json. Their images stay on Wix's CDN.
+ */
+const imported: Article[] = (
+  wixPosts as {
+    slug: string;
+    title: string;
+    date: string;
+    readTime: number;
+    category: string;
+    cover: string;
+    excerpt: string;
+    content: string;
+  }[]
+).map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  category: topicInfo(p.category).name,
+  categorySlug: p.category,
+  author: AUTHOR.name,
+  authorRole: "",
+  publishedAt: p.date,
+  readTime: p.readTime,
+  image: p.cover,
+  tags: [],
+  featured: false,
+  trending: false,
+  content: p.content,
+}));
+
+local.push(...imported);
 
 const byDateDesc = (a: Article, b: Article) =>
   (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
