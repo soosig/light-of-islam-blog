@@ -57,7 +57,7 @@ export const SOCIAL_LINKS: {
   label: "YouTube" | "X" | "Instagram" | "Facebook" | "Telegram";
   url: string;
 }[] = [
-  { label: "YouTube", url: "" },
+  { label: "YouTube", url: "https://www.youtube.com/@hamzanasir3068" },
   { label: "X", url: "" },
   { label: "Instagram", url: "" },
   { label: "Facebook", url: "" },

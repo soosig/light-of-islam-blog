@@ -65,6 +65,21 @@ function VideosPage() {
             </span>
             The videos below are placeholders that show how the library will look. They are not real
             videos and will be replaced with Hamza Nasir's YouTube uploads.
+            {channel && (
+              <>
+                {" "}
+                Until then, his videos are on{" "}
+                <a
+                  href={channel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4"
+                >
+                  his YouTube channel
+                </a>
+                .
+              </>
+            )}
           </p>
         )}
 

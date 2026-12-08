@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { topicInfo } from "@/content/topics";
+import { youtubeChannelUrl } from "@/content/site";
 import { embedUrl, findVideo, isSample, thumbnailUrl, videos, watchUrl } from "@/lib/videos";
 import { formatDate } from "@/lib/format";
 import { absoluteUrl, pageHead } from "@/lib/seo";
@@ -64,6 +65,7 @@ function VideoPage() {
   const embed = embedUrl(v);
   const watch = watchUrl(v);
   const sample = isSample(v);
+  const channel = youtubeChannelUrl();
 
   return (
     <>
@@ -127,6 +129,15 @@ function VideoPage() {
             className="mt-7 inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
             Watch on YouTube <ExternalLink className="h-4 w-4" aria-hidden />
+          </a>
+        ) : channel ? (
+          <a
+            href={channel}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex items-center gap-2 rounded-sm border border-foreground/25 px-5 py-3 text-sm font-medium hover:bg-secondary"
+          >
+            Visit the YouTube channel <ExternalLink className="h-4 w-4" aria-hidden />
           </a>
         ) : (
           <span className="mt-7 inline-flex cursor-not-allowed items-center gap-2 rounded-sm border border-dashed border-border px-5 py-3 text-sm text-muted-foreground">
