@@ -1,0 +1,30 @@
+{
+  "primary": {
+    "name": "Seal Green",
+    "hex": "#143D31"
+  },
+  "night": {
+    "name": "Night",
+    "hex": "#071A13"
+  },
+  "ivory": {
+    "name": "Ivory",
+    "hex": "#F4EFE4"
+  },
+  "bronze": {
+    "name": "Bronze",
+    "hex": "#8A5F21"
+  },
+  "gilt": {
+    "name": "Gilt",
+    "hex": "#E4B65C"
+  },
+  "charcoal": {
+    "name": "Charcoal",
+    "hex": "#2B2A27"
+  },
+  "paper": {
+    "name": "Paper",
+    "hex": "#FBFAF7"
+  }
+}
