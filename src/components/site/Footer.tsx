@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { NAV, SITE, activeSocialLinks } from "@/content/site";
 import { SocialIcon } from "@/components/site/SocialIcon";
+import { Logo } from "@/components/site/Logo";
 import darkPattern from "@/assets/dark-pattern.jpg";
 
 export function Footer() {
@@ -20,11 +21,14 @@ export function Footer() {
       />
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-semibold">{SITE.name}</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-foreground/70">
-            {SITE.descriptor}
-          </p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
+          <Link
+            to="/"
+            aria-label={`${SITE.name}, ${SITE.descriptor}, home`}
+            className="inline-block"
+          >
+            <Logo variant="seal" tone="reversed" className="h-28 w-28" />
+          </Link>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
             {SITE.tagline}
           </p>
           {social.length > 0 && (

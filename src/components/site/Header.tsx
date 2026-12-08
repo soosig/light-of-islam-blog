@@ -2,29 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/content/site";
+import { Logo } from "@/components/site/Logo";
 
-export function Wordmark({ inverted = false }: { inverted?: boolean }) {
+/** Site logo: the primary lockup from sm up, the compact one-line lockup on small phones. */
+export function SiteLogo() {
   return (
-    <span className="flex items-center gap-3">
-      <span
-        aria-hidden
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-sm border border-gold/60 bg-ink font-display text-[0.95rem] font-semibold text-gold-bright"
-      >
-        HN
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[1.4rem] font-semibold tracking-tight ${inverted ? "text-ink-foreground" : "text-foreground"}`}
-        >
-          {SITE.name}
-        </span>
-        <span
-          className={`mt-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] ${inverted ? "text-ink-foreground/70" : "text-muted-foreground"}`}
-        >
-          {SITE.descriptor}
-        </span>
-      </span>
-    </span>
+    <>
+      <Logo variant="horizontal" className="hidden h-11 w-auto sm:block" />
+      <Logo variant="compact" className="block h-7 w-auto sm:hidden" />
+    </>
   );
 }
 
@@ -54,8 +40,13 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
-        <Link to="/" aria-label={`${SITE.name}, home`} onClick={() => setOpen(false)}>
-          <Wordmark />
+        <Link
+          to="/"
+          aria-label={`${SITE.name}, ${SITE.descriptor}, home`}
+          onClick={() => setOpen(false)}
+          className="shrink-0 py-2"
+        >
+          <SiteLogo />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
