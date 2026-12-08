@@ -13,24 +13,36 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
+import { AUTHOR } from "../content/site";
+import { pageHead } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <div className="container-reading py-28 text-center">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="mt-3 font-display text-4xl">This page could not be found</h1>
+      <p className="mt-4 text-muted-foreground">
+        It may have moved, or the address may be mistyped. Try the writings or the video library.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-medium">
+        <Link
+          to="/"
+          className="rounded-sm bg-primary px-5 py-2.5 text-primary-foreground hover:opacity-90"
+        >
+          Home
+        </Link>
+        <Link
+          to="/writings"
+          className="rounded-sm border border-border px-5 py-2.5 hover:bg-secondary"
+        >
+          Writings
+        </Link>
+        <Link
+          to="/videos"
+          className="rounded-sm border border-border px-5 py-2.5 hover:bg-secondary"
+        >
+          Videos
+        </Link>
       </div>
     </div>
   );
@@ -44,63 +56,54 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <div className="container-reading py-28 text-center">
+      <h1 className="font-display text-3xl">This page didn't load</h1>
+      <p className="mt-3 text-muted-foreground">
+        Something went wrong. You can try again, or go back home.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-medium">
+        <button
+          type="button"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+          className="rounded-sm bg-primary px-5 py-2.5 text-primary-foreground hover:opacity-90"
+        >
+          Try again
+        </button>
+        <Link to="/" className="rounded-sm border border-border px-5 py-2.5 hover:bg-secondary">
+          Home
+        </Link>
       </div>
     </div>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Light of Islam — Authentic Islamic Knowledge" },
-      { name: "description", content: "A digital sanctuary sharing the timeless wisdom of the Quran and Sunnah — Tafsir, Hadith, Islamic history, and reflections for the modern Muslim." },
-      { property: "og:title", content: "The Light of Islam — Authentic Islamic Knowledge" },
-      { property: "og:description", content: "A digital sanctuary sharing the timeless wisdom of the Quran and Sunnah — Tafsir, Hadith, Islamic history, and reflections for the modern Muslim." },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "The Light of Islam" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "The Light of Islam — Authentic Islamic Knowledge" },
-      { name: "twitter:description", content: "A digital sanctuary sharing the timeless wisdom of the Quran and Sunnah — Tafsir, Hadith, Islamic history, and reflections for the modern Muslim." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b5a12051-3b94-4d0d-9d00-de780d0a30f6/id-preview-7a75634c--ca640f38-58ab-4fbd-90e0-3d0ae1ace3e1.lovable.app-1781028015920.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b5a12051-3b94-4d0d-9d00-de780d0a30f6/id-preview-7a75634c--ca640f38-58ab-4fbd-90e0-3d0ae1ace3e1.lovable.app-1781028015920.png" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap",
-      },
-    ],
-  }),
+  head: () => {
+    const base = pageHead({ path: "/" });
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#faf8f3" },
+        { name: "author", content: AUTHOR.name },
+        // Page routes override these with their own title and description.
+        ...base.meta,
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -128,7 +131,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-dvh flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main" className="flex-1">
           <Outlet />
         </main>
         <Footer />

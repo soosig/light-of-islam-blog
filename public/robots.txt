@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://soosig.github.io/light-of-islam-blog/sitemap.xml

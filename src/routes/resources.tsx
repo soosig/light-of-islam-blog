@@ -1,80 +1,111 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookMarked, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { pageHead } from "@/lib/seo";
+import { PageIntro, SectionHeading } from "@/components/site/Section";
 
 export const Route = createFileRoute("/resources")({
-  head: () => ({
-    meta: [
-      { title: "Resources & References — The Islamic Lens" },
-      { name: "description", content: "Recommended books, scholars and verified resources for further study." },
-      { property: "og:title", content: "Resources & References" },
-      { property: "og:description", content: "Recommended books and verified Islamic resources." },
-    ],
-    links: [{ rel: "canonical", href: "/resources" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Recommended Reading",
+      path: "/resources",
+      description: "Classical works and trusted online references for further study.",
+    }),
   component: Resources,
 });
 
 const books = [
-  { title: "The Beginning and the End", author: "Ibn Kathir", desc: "Classical history through the prophetic narrations." },
-  { title: "Madarij as-Salikin", author: "Ibn al-Qayyim", desc: "The stations of the seekers — a masterwork on the path of the heart." },
-  { title: "Ihya' ʿUlum al-Din", author: "Imam Al-Ghazali", desc: "Revival of the religious sciences." },
-  { title: "Riyad as-Salihin", author: "Imam An-Nawawi", desc: "Hadith collection for the gardens of the righteous." },
-  { title: "The Lives of the Caliphs", author: "Various", desc: "Biographies of the rightly-guided successors." },
-  { title: "Signs Before the Day of Judgment", author: "Ibn Kathir", desc: "Authentic narrations on the signs of the Hour." },
+  {
+    title: "The Beginning and the End",
+    author: "Ibn Kathir",
+    desc: "Classical history through the prophetic narrations.",
+  },
+  {
+    title: "Madarij as-Salikin",
+    author: "Ibn al-Qayyim",
+    desc: "The stations of the seekers: a masterwork on the path of the heart.",
+  },
+  {
+    title: "Ihya' ʿUlum al-Din",
+    author: "Imam Al-Ghazali",
+    desc: "Revival of the religious sciences.",
+  },
+  {
+    title: "Riyad as-Salihin",
+    author: "Imam An-Nawawi",
+    desc: "Hadith collection for the gardens of the righteous.",
+  },
+  {
+    title: "The Lives of the Caliphs",
+    author: "Various",
+    desc: "Biographies of the rightly-guided successors.",
+  },
+  {
+    title: "Signs Before the Day of Judgment",
+    author: "Ibn Kathir",
+    desc: "Authentic narrations on the signs of the Hour.",
+  },
 ];
 
-const verified = [
-  { name: "Quran.com", desc: "Verified Quran with multiple translations and tafsir.", url: "#" },
-  { name: "Sunnah.com", desc: "The six books of Hadith with grading and references.", url: "#" },
-  { name: "IslamQA", desc: "Fatawa from senior scholars.", url: "#" },
-  { name: "Bayyinah Institute", desc: "Quranic Arabic and tafsir resources.", url: "#" },
+const online = [
+  {
+    name: "Quran.com",
+    desc: "The Quran with multiple translations and tafsir.",
+    url: "https://quran.com",
+  },
+  {
+    name: "Sunnah.com",
+    desc: "The major hadith collections with gradings and references.",
+    url: "https://sunnah.com",
+  },
+  { name: "IslamQA", desc: "Answers to questions from scholars.", url: "https://islamqa.info" },
+  { name: "Bayyinah", desc: "Quranic Arabic and tafsir.", url: "https://bayyinah.com" },
 ];
 
 function Resources() {
   return (
     <>
-      <section className="border-b border-border bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <p className="section-heading justify-center">Library</p>
-          <h1 className="mt-4 font-display text-5xl">Resources & References</h1>
-          <p className="mt-5 mx-auto max-w-2xl text-ink-foreground/75">
-            Verified, scholarly sources we return to — and recommend.
-          </p>
-        </div>
-      </section>
+      <PageIntro eyebrow="Library" title="Recommended Reading">
+        Classical works and online references worth returning to.
+      </PageIntro>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex items-center gap-2 text-gold">
-          <BookMarked className="h-5 w-5" />
-          <p className="text-xs uppercase tracking-[0.3em] font-semibold">Recommended Reading</p>
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <section className="container-page">
+        <SectionHeading title="Books" />
+        <ul className="grid gap-x-12 md:grid-cols-2">
           {books.map((b) => (
-            <div key={b.title} className="rounded-lg border border-border bg-card p-6 card-hover">
+            <li key={b.title} className="border-b border-border py-6">
               <h3 className="font-display text-xl">{b.title}</h3>
-              <p className="text-xs uppercase tracking-wider text-gold font-semibold mt-1">{b.author}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{b.desc}</p>
-            </div>
+              <p className="mt-0.5 text-sm font-medium text-primary">{b.author}</p>
+              <p className="mt-2 text-[0.95rem] text-muted-foreground">{b.desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="flex items-center gap-2 text-gold">
-          <ExternalLink className="h-5 w-5" />
-          <p className="text-xs uppercase tracking-[0.3em] font-semibold">Verified Online Resources</p>
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {verified.map((v) => (
-            <a key={v.name} href={v.url} className="group flex items-start justify-between rounded-lg border border-border bg-card p-6 hover:border-gold transition">
-              <div>
-                <h3 className="font-display text-xl group-hover:text-emerald">{v.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
-              </div>
-              <ExternalLink className="h-4 w-4 text-gold opacity-60 group-hover:opacity-100 mt-1" />
-            </a>
+      <section className="container-page mt-16">
+        <SectionHeading title="Online references" />
+        <ul className="grid gap-x-12 md:grid-cols-2">
+          {online.map((v) => (
+            <li key={v.name} className="border-b border-border">
+              <a
+                href={v.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start justify-between gap-4 py-6"
+              >
+                <span>
+                  <span className="block font-display text-xl group-hover:text-primary">
+                    {v.name}
+                  </span>
+                  <span className="mt-1 block text-[0.95rem] text-muted-foreground">{v.desc}</span>
+                </span>
+                <ExternalLink
+                  className="mt-1.5 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                  aria-hidden
+                />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </>
   );

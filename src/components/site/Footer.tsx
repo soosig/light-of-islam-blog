@@ -1,83 +1,91 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { NAV, SITE, activeSocialLinks } from "@/content/site";
+import { SocialIcon } from "@/components/site/SocialIcon";
 
 export function Footer() {
+  const social = activeSocialLinks();
   return (
-    <footer className="mt-24 bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:px-8 lg:grid-cols-5">
-        <div className="lg:col-span-2">
-          <div className="flex items-center gap-2.5">
-            <div className="grid h-10 w-10 place-items-center rounded-sm bg-gold text-gold-foreground">
-              <span className="font-display text-lg font-semibold">IL</span>
-            </div>
-            <div>
-              <div className="font-display text-xl">The Islamic Lens</div>
-              <div className="text-[10px] uppercase tracking-[0.3em] text-gold">Research · Reflection</div>
-            </div>
-          </div>
-          <p className="mt-5 max-w-md text-sm text-ink-foreground/70 leading-relaxed">
-            A research platform examining modern society, technology, media and the end of times
-            through the timeless lens of Quran and authentic Sunnah.
+    <footer className="mt-24 border-t border-border bg-secondary/60">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-2xl font-semibold">{SITE.name}</p>
+          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            {SITE.descriptor}
           </p>
-          <div className="mt-6 flex gap-3">
-            {[Facebook, Twitter, Instagram, Youtube].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                aria-label="Social link"
-                className="grid h-9 w-9 place-items-center rounded-full border border-ink-foreground/15 hover:border-gold hover:text-gold transition"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            {SITE.tagline}
+          </p>
+          {social.length > 0 && (
+            <ul className="mt-6 flex gap-2" aria-label="Social links">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground hover:border-foreground hover:text-foreground"
+                  >
+                    <SocialIcon label={s.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        <div>
-          <h3 className="font-display text-base text-gold">Research</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            {[
-              ["/blog", "All Articles"],
-              ["/end-times", "End Times Library"],
-              ["/dajjal", "Dajjal Hub"],
-              ["/unseen", "Unseen World"],
-            ].map(([to, label]) => (
-              <li key={to}>
-                <Link to={to} className="text-ink-foreground/70 hover:text-gold">{label}</Link>
+        <nav aria-label="Footer">
+          <p className="eyebrow">Explore</p>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {NAV.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="text-foreground/80 hover:text-primary">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div>
-          <h3 className="font-display text-base text-gold">Topics</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            {[
-              ["/digital-addiction", "Digital Addiction"],
-              ["/blog", "Modern Ideologies"],
-              ["/blog", "Islamic Psychology"],
-              ["/resources", "Resources"],
-            ].map(([to, label], i) => (
-              <li key={i}>
-                <Link to={to} className="text-ink-foreground/70 hover:text-gold">{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="font-display text-base text-gold">About</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link to="/about" className="text-ink-foreground/70 hover:text-gold">Our Mission</Link></li>
-            <li><Link to="/contact" className="text-ink-foreground/70 hover:text-gold">Contact</Link></li>
-            <li><a href="#" className="text-ink-foreground/70 hover:text-gold">Privacy</a></li>
-            <li><a href="#" className="text-ink-foreground/70 hover:text-gold">Editorial</a></li>
+          <p className="eyebrow">Study guides</p>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <Link to="/end-times" className="text-foreground/80 hover:text-primary">
+                End Times
+              </Link>
+            </li>
+            <li>
+              <Link to="/dajjal" className="text-foreground/80 hover:text-primary">
+                The Dajjal
+              </Link>
+            </li>
+            <li>
+              <Link to="/unseen" className="text-foreground/80 hover:text-primary">
+                The Unseen World
+              </Link>
+            </li>
+            <li>
+              <Link to="/digital-addiction" className="text-foreground/80 hover:text-primary">
+                Digital Awareness
+              </Link>
+            </li>
+            <li>
+              <Link to="/resources" className="text-foreground/80 hover:text-primary">
+                Recommended Reading
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-ink-foreground/10">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 text-xs text-ink-foreground/60 text-center">
-          <p>© {new Date().getFullYear()} The Islamic Lens. All rights reserved.</p>
+      <div className="border-t border-border">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          </p>
+          <a href={`${import.meta.env.BASE_URL}sitemap.xml`} className="hover:text-foreground">
+            Sitemap
+          </a>
         </div>
       </div>
     </footer>

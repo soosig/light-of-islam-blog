@@ -28,38 +28,157 @@ function sceneFor(slug: string, title: string): Scene {
   const t = (slug + " " + title).toLowerCase();
   const has = (...w: string[]) => w.some((x) => t.includes(x));
 
-  if (has("universe", "signs of god", "creation of this", "first proof", "first evidence", "creation"))
+  if (
+    has("universe", "signs of god", "creation of this", "first proof", "first evidence", "creation")
+  )
     return "nightSky";
   if (has("musa", "splitting", "sea")) return "partedSea";
-  if (has("prophet", "messenger", "prophethood", "miracle", "everlasting", "fundamentals", "essence", "missionary"))
+  if (
+    has(
+      "prophet",
+      "messenger",
+      "prophethood",
+      "miracle",
+      "everlasting",
+      "fundamentals",
+      "essence",
+      "missionary",
+    )
+  )
     return "divineLight";
   if (has("end of times", "last day", "final return", "dajjal", "prophecy", "new world order"))
     return "desertSunset";
-  if (has("satan", "shaytan", "devil", "iblis", "demonic", "porn", "violence", "terror", "oppress", "extrem", "tools and tricks", "throne"))
+  if (
+    has(
+      "satan",
+      "shaytan",
+      "devil",
+      "iblis",
+      "demonic",
+      "porn",
+      "violence",
+      "terror",
+      "oppress",
+      "extrem",
+      "tools and tricks",
+      "throne",
+    )
+  )
     return "stormDark";
   if (has("jinn", "sihr", "magic", "amulet", "unseen", "babylon")) return "mistyForest";
-  if (has("media", "video game", "digital", "distract", "screen", "oblong", "addiction", "attention", "noise"))
+  if (
+    has(
+      "media",
+      "video game",
+      "digital",
+      "distract",
+      "screen",
+      "oblong",
+      "addiction",
+      "attention",
+      "noise",
+    )
+  )
     return "cityLights";
   if (has("evolution", "darwin")) return "denseForest";
-  if (has("women", "woman", "honour", "honoring", "honouring", "mercy", "repent", "heart", "soul", "purify"))
+  if (
+    has(
+      "women",
+      "woman",
+      "honour",
+      "honoring",
+      "honouring",
+      "mercy",
+      "repent",
+      "heart",
+      "soul",
+      "purify",
+    )
+  )
     return "floralMorning";
   if (has("fasting", "ramadan")) return "predawnCrescent";
-  if (has("pillars", "worship", "ihsan", "tawheed", "oneness", "prayer", "salah", "five pillars", "six pillars", "beauties"))
+  if (
+    has(
+      "pillars",
+      "worship",
+      "ihsan",
+      "tawheed",
+      "oneness",
+      "prayer",
+      "salah",
+      "five pillars",
+      "six pillars",
+      "beauties",
+    )
+  )
     return "mosqueSunset";
-  if (has("law", "political", "rights", "human relation", "flogging", "permanence", "underlying", "commands"))
+  if (
+    has(
+      "law",
+      "political",
+      "rights",
+      "human relation",
+      "flogging",
+      "permanence",
+      "underlying",
+      "commands",
+    )
+  )
     return "archCourtyard";
-  if (has("transhuman", " ai ", "ai-", "ai and", "artificial", "changing god", "changing creation", "mind control", "invisible prison", "education", "power structure"))
-    return has("education", "mind control", "invisible", "power structure") ? "labyrinthDusk" : "twilightCircuit";
+  if (
+    has(
+      "transhuman",
+      " ai ",
+      "ai-",
+      "ai and",
+      "artificial",
+      "changing god",
+      "changing creation",
+      "mind control",
+      "invisible prison",
+      "education",
+      "power structure",
+    )
+  )
+    return has("education", "mind control", "invisible", "power structure")
+      ? "labyrinthDusk"
+      : "twilightCircuit";
   if (has("quran", "books of allah", "books", "tablet", "scientific", "literary"))
     return "compassDawn";
-  if (has("religion", "true religion", "criteria", "types of religions", "conditions", "belief", "qadar", "disbelief", "reality", "straight path", "where is", "man", "honouring man"))
+  if (
+    has(
+      "religion",
+      "true religion",
+      "criteria",
+      "types of religions",
+      "conditions",
+      "belief",
+      "qadar",
+      "disbelief",
+      "reality",
+      "straight path",
+      "where is",
+      "man",
+      "honouring man",
+    )
+  )
     return "mountains";
   return "mountains";
 }
 
 /* ---------- shared atoms ---------- */
 
-function Stars({ seed, count = 30, region = [0, 0, 320, 120] as const, color = "#f5efe1" }: { seed: string; count?: number; region?: readonly [number, number, number, number]; color?: string }) {
+function Stars({
+  seed,
+  count = 30,
+  region = [0, 0, 320, 120] as const,
+  color = "#f5efe1",
+}: {
+  seed: string;
+  count?: number;
+  region?: readonly [number, number, number, number];
+  color?: string;
+}) {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
   const rnd = () => {
@@ -80,12 +199,24 @@ function Stars({ seed, count = 30, region = [0, 0, 320, 120] as const, color = "
   );
 }
 
-function Crescent({ cx, cy, r, fill = "#e8d089", glow = true, id }: { cx: number; cy: number; r: number; fill?: string; glow?: boolean; id: string }) {
+function Crescent({
+  cx,
+  cy,
+  r,
+  fill = "#e8d089",
+  glow = true,
+  id,
+}: {
+  cx: number;
+  cy: number;
+  r: number;
+  fill?: string;
+  glow?: boolean;
+  id: string;
+}) {
   return (
     <g>
-      {glow && (
-        <circle cx={cx} cy={cy} r={r * 2.4} fill={`url(#${id}_glow)`} />
-      )}
+      {glow && <circle cx={cx} cy={cy} r={r * 2.4} fill={`url(#${id}_glow)`} />}
       <defs>
         <radialGradient id={`${id}_glow`}>
           <stop offset="0%" stopColor={fill} stopOpacity="0.45" />
@@ -156,13 +287,26 @@ function DivineLight({ slug }: { slug: string }) {
           const x2 = 160 + Math.cos(a) * 260;
           const y2 = 110 + Math.sin(a) * 260;
           return (
-            <path key={i} d={`M160 110 L${x2 - 6} ${y2} L${x2 + 6} ${y2} Z`} fill="#fff6d6" opacity={0.18 + (i % 3) * 0.08} />
+            <path
+              key={i}
+              d={`M160 110 L${x2 - 6} ${y2} L${x2 + 6} ${y2} Z`}
+              fill="#fff6d6"
+              opacity={0.18 + (i % 3) * 0.08}
+            />
           );
         })}
       </g>
       {/* clouds */}
-      <path d="M0 80 Q40 60 90 78 T180 80 T320 85 L320 110 Q260 100 200 108 T0 105 Z" fill="#1a2f54" opacity="0.65" />
-      <path d="M0 130 Q60 115 120 128 T240 130 T320 132 L320 160 Q220 150 140 158 T0 152 Z" fill="#0e1f3a" opacity="0.7" />
+      <path
+        d="M0 80 Q40 60 90 78 T180 80 T320 85 L320 110 Q260 100 200 108 T0 105 Z"
+        fill="#1a2f54"
+        opacity="0.65"
+      />
+      <path
+        d="M0 130 Q60 115 120 128 T240 130 T320 132 L320 160 Q220 150 140 158 T0 152 Z"
+        fill="#0e1f3a"
+        opacity="0.7"
+      />
       <circle cx="160" cy="110" r="14" fill={`url(#${g}sun)`} />
       <circle cx="160" cy="110" r="60" fill={`url(#${g}sun)`} />
       <path d="M0 180 L320 180 L320 200 L0 200 Z" fill="#0b1a14" />
@@ -229,7 +373,13 @@ function StormDark({ slug }: { slug: string }) {
         />
       ))}
       {/* lightning */}
-      <path d="M180 40 L172 90 L184 88 L172 140" stroke="#e8c878" strokeWidth="1.2" fill="none" opacity="0.85" />
+      <path
+        d="M180 40 L172 90 L184 88 L172 140"
+        stroke="#e8c878"
+        strokeWidth="1.2"
+        fill="none"
+        opacity="0.85"
+      />
       {/* shadowy forms (no faces): tall hooded silhouettes */}
       {[60, 130, 230].map((x, i) => (
         <path
@@ -264,19 +414,39 @@ function MistyForest({ slug }: { slug: string }) {
       {/* far trees */}
       {Array.from({ length: 14 }, (_, i) => {
         const x = i * 24 + 6;
-        return <path key={`f${i}`} d={`M${x} 140 L${x - 5} 90 L${x + 5} 90 Z`} fill="#0a1814" opacity="0.55" />;
+        return (
+          <path
+            key={`f${i}`}
+            d={`M${x} 140 L${x - 5} 90 L${x + 5} 90 Z`}
+            fill="#0a1814"
+            opacity="0.55"
+          />
+        );
       })}
       {/* mid trees */}
       {Array.from({ length: 9 }, (_, i) => {
         const x = i * 38 + 18;
-        return <path key={`m${i}`} d={`M${x} 170 L${x - 9} 70 L${x + 9} 70 Z`} fill="#06120e" opacity="0.85" />;
+        return (
+          <path
+            key={`m${i}`}
+            d={`M${x} 170 L${x - 9} 70 L${x + 9} 70 Z`}
+            fill="#06120e"
+            opacity="0.85"
+          />
+        );
       })}
       {/* near trunks */}
       {[40, 110, 210, 280].map((x, i) => (
         <rect key={i} x={x} y={60} width="6" height="140" fill="#020806" />
       ))}
       {/* fireflies / ethereal lights */}
-      {[[100, 100], [180, 90], [240, 120], [70, 130], [200, 140]].map(([x, y], i) => (
+      {[
+        [100, 100],
+        [180, 90],
+        [240, 120],
+        [70, 130],
+        [200, 140],
+      ].map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r="6" fill="#e8d489" opacity="0.18" />
           <circle cx={x} cy={y} r="1.5" fill="#fff4c4" />
@@ -316,9 +486,19 @@ function CityLights({ slug }: { slug: string }) {
       })}
       {/* windows */}
       {Array.from({ length: 80 }, (_, i) => {
-        const x = (i % 16) * 20 + 4 + ((i % 3) * 2);
+        const x = (i % 16) * 20 + 4 + (i % 3) * 2;
         const y = 120 + Math.floor(i / 16) * 12 + (i % 5);
-        return <rect key={`w${i}`} x={x} y={y} width="2" height="3" fill="#f5d68a" opacity={0.3 + ((i * 7) % 7) / 10} />;
+        return (
+          <rect
+            key={`w${i}`}
+            x={x}
+            y={y}
+            width="2"
+            height="3"
+            fill="#f5d68a"
+            opacity={0.3 + ((i * 7) % 7) / 10}
+          />
+        );
       })}
       {/* lone minaret */}
       <g fill="#020208">
@@ -361,7 +541,18 @@ function DenseForest({ slug }: { slug: string }) {
           if (depth === 0 || len < 3) return;
           const x2 = x + Math.cos(ang) * len;
           const y2 = y + Math.sin(ang) * len;
-          lines.push(<line key={k++} x1={x} y1={y} x2={x2} y2={y2} stroke={tree.col} strokeWidth={depth * 0.9} strokeLinecap="round" />);
+          lines.push(
+            <line
+              key={k++}
+              x1={x}
+              y1={y}
+              x2={x2}
+              y2={y2}
+              stroke={tree.col}
+              strokeWidth={depth * 0.9}
+              strokeLinecap="round"
+            />,
+          );
           draw(x2, y2, ang - 0.45, len * 0.72, depth - 1);
           draw(x2, y2, ang + 0.45, len * 0.72, depth - 1);
         };
@@ -392,20 +583,51 @@ function FloralMorning({ slug }: { slug: string }) {
       <path d="M0 170 Q100 158 200 168 T320 168 L320 200 L0 200 Z" fill="#8a5a4a" opacity="0.6" />
       {/* delicate flowers */}
       {[
-        [40, 178], [70, 184], [110, 180], [150, 186], [200, 182], [250, 188], [290, 180],
+        [40, 178],
+        [70, 184],
+        [110, 180],
+        [150, 186],
+        [200, 182],
+        [250, 188],
+        [290, 180],
       ].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <line x1="0" y1="0" x2="0" y2="14" stroke="#3a4a28" strokeWidth="0.8" />
           {Array.from({ length: 6 }, (_, k) => {
             const a = (Math.PI * 2 * k) / 6;
-            return <ellipse key={k} cx={Math.cos(a) * 3} cy={Math.sin(a) * 3} rx="2.4" ry="1.4" transform={`rotate(${(k * 60)} ${Math.cos(a) * 3} ${Math.sin(a) * 3})`} fill={i % 2 ? "#d48a78" : "#e8b48a"} opacity="0.95" />;
+            return (
+              <ellipse
+                key={k}
+                cx={Math.cos(a) * 3}
+                cy={Math.sin(a) * 3}
+                rx="2.4"
+                ry="1.4"
+                transform={`rotate(${k * 60} ${Math.cos(a) * 3} ${Math.sin(a) * 3})`}
+                fill={i % 2 ? "#d48a78" : "#e8b48a"}
+                opacity="0.95"
+              />
+            );
           })}
           <circle r="1.5" fill="#d4a865" />
         </g>
       ))}
       {/* drifting petals */}
-      {[[80, 80], [180, 60], [260, 100], [120, 110]].map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={y} rx="3" ry="1.4" transform={`rotate(${i * 40} ${x} ${y})`} fill="#d48a78" opacity="0.7" />
+      {[
+        [80, 80],
+        [180, 60],
+        [260, 100],
+        [120, 110],
+      ].map(([x, y], i) => (
+        <ellipse
+          key={i}
+          cx={x}
+          cy={y}
+          rx="3"
+          ry="1.4"
+          transform={`rotate(${i * 40} ${x} ${y})`}
+          fill="#d48a78"
+          opacity="0.7"
+        />
       ))}
     </>
   );
@@ -438,7 +660,18 @@ function PredawnCrescent({ slug }: { slug: string }) {
           <rect x={x} y="125" width="2.5" height="45" />
           {Array.from({ length: 7 }, (_, k) => {
             const a = -Math.PI / 2 + (k - 3) * 0.4;
-            return <line key={k} x1={x + 1.25} y1={125} x2={x + 1.25 + Math.cos(a) * 14} y2={125 + Math.sin(a) * 14} stroke="#000" strokeWidth="1.5" strokeLinecap="round" />;
+            return (
+              <line
+                key={k}
+                x1={x + 1.25}
+                y1={125}
+                x2={x + 1.25 + Math.cos(a) * 14}
+                y2={125 + Math.sin(a) * 14}
+                stroke="#000"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            );
           })}
         </g>
       ))}
@@ -511,8 +744,15 @@ function Mountains({ slug }: { slug: string }) {
       <ellipse cx="160" cy="140" rx="120" ry="40" fill={`url(#${g}s)`} />
       <circle cx="160" cy="120" r="14" fill="#fff4c4" opacity="0.9" />
       {/* mountain layers */}
-      <path d="M0 150 L60 100 L110 140 L160 90 L210 135 L270 105 L320 145 L320 200 L0 200 Z" fill="#1a2438" opacity="0.95" />
-      <path d="M0 165 L50 130 L100 160 L160 125 L220 158 L280 130 L320 160 L320 200 L0 200 Z" fill="#0e1828" />
+      <path
+        d="M0 150 L60 100 L110 140 L160 90 L210 135 L270 105 L320 145 L320 200 L0 200 Z"
+        fill="#1a2438"
+        opacity="0.95"
+      />
+      <path
+        d="M0 165 L50 130 L100 160 L160 125 L220 158 L280 130 L320 160 L320 200 L0 200 Z"
+        fill="#0e1828"
+      />
       <path d="M0 180 L80 165 L160 178 L240 168 L320 180 L320 200 L0 200 Z" fill="#050810" />
       {/* compass rose */}
       <g transform="translate(265 50)" stroke="#e8c878" strokeWidth="0.8" fill="none">
@@ -544,18 +784,44 @@ function PartedSea({ slug }: { slug: string }) {
       <ellipse cx="160" cy="100" rx="60" ry="120" fill={`url(#${g}l)`} />
       {/* left wall of water */}
       {Array.from({ length: 8 }, (_, i) => (
-        <path key={`l${i}`} d={`M0 ${60 + i * 18} Q60 ${50 + i * 18} 140 ${70 + i * 18}`} stroke="#5a8aaa" strokeWidth="1" fill="none" opacity={0.65 - i * 0.05} />
+        <path
+          key={`l${i}`}
+          d={`M0 ${60 + i * 18} Q60 ${50 + i * 18} 140 ${70 + i * 18}`}
+          stroke="#5a8aaa"
+          strokeWidth="1"
+          fill="none"
+          opacity={0.65 - i * 0.05}
+        />
       ))}
       {/* right wall */}
       {Array.from({ length: 8 }, (_, i) => (
-        <path key={`r${i}`} d={`M180 ${70 + i * 18} Q260 ${50 + i * 18} 320 ${60 + i * 18}`} stroke="#5a8aaa" strokeWidth="1" fill="none" opacity={0.65 - i * 0.05} />
+        <path
+          key={`r${i}`}
+          d={`M180 ${70 + i * 18} Q260 ${50 + i * 18} 320 ${60 + i * 18}`}
+          stroke="#5a8aaa"
+          strokeWidth="1"
+          fill="none"
+          opacity={0.65 - i * 0.05}
+        />
       ))}
       {/* sea floor corridor */}
       <path d="M140 80 L180 80 L210 200 L110 200 Z" fill="#7a5a3a" opacity="0.55" />
       <path d="M148 100 L172 100 L195 200 L125 200 Z" fill="#8a6a48" opacity="0.6" />
       {/* foam at parted edges */}
-      <path d="M140 80 Q142 130 110 200" stroke="#cfe8f0" strokeWidth="1.2" fill="none" opacity="0.8" />
-      <path d="M180 80 Q178 130 210 200" stroke="#cfe8f0" strokeWidth="1.2" fill="none" opacity="0.8" />
+      <path
+        d="M140 80 Q142 130 110 200"
+        stroke="#cfe8f0"
+        strokeWidth="1.2"
+        fill="none"
+        opacity="0.8"
+      />
+      <path
+        d="M180 80 Q178 130 210 200"
+        stroke="#cfe8f0"
+        strokeWidth="1.2"
+        fill="none"
+        opacity="0.8"
+      />
       <Stars seed={slug} count={20} region={[0, 0, 320, 60]} />
     </>
   );
@@ -588,7 +854,12 @@ function ArchCourtyard({ slug }: { slug: string }) {
         <path d="M320 200 L320 60 L240 60 L240 200 Z" />
         <path d="M80 60 L80 110 Q80 50 160 50 Q240 50 240 110 L240 60 Z" />
       </g>
-      <path d="M80 110 Q80 50 160 50 Q240 50 240 110" stroke="#e8c878" strokeWidth="1.2" fill="none" />
+      <path
+        d="M80 110 Q80 50 160 50 Q240 50 240 110"
+        stroke="#e8c878"
+        strokeWidth="1.2"
+        fill="none"
+      />
       <path d="M0 188 L320 188 L320 200 L0 200 Z" fill="#0a0408" />
     </>
   );
@@ -613,11 +884,15 @@ function TwilightCircuit({ slug }: { slug: string }) {
       <g stroke="#e8c878" strokeWidth="0.7" fill="none" opacity="0.6">
         {Array.from({ length: 10 }, (_, i) => {
           const y = 70 + i * 13;
-          return <line key={`h${i}`} x1="0" y1={y} x2="320" y2={y} opacity={0.25 + (i % 3) * 0.1} />;
+          return (
+            <line key={`h${i}`} x1="0" y1={y} x2="320" y2={y} opacity={0.25 + (i % 3) * 0.1} />
+          );
         })}
         {Array.from({ length: 16 }, (_, i) => {
           const x = i * 20 + 10;
-          return <line key={`v${i}`} x1={x} y1="70" x2={x} y2="200" opacity={0.18 + (i % 4) * 0.06} />;
+          return (
+            <line key={`v${i}`} x1={x} y1="70" x2={x} y2="200" opacity={0.18 + (i % 4) * 0.06} />
+          );
         })}
       </g>
       {/* central geometric "core" */}
@@ -628,7 +903,12 @@ function TwilightCircuit({ slug }: { slug: string }) {
         <circle r="14" fill="#e8c878" opacity="0.15" />
       </g>
       {/* nodes */}
-      {[[60, 130], [260, 130], [100, 170], [220, 170]].map(([x, y], i) => (
+      {[
+        [60, 130],
+        [260, 130],
+        [100, 170],
+        [220, 170],
+      ].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r="2.4" fill="#fff4c4" />
       ))}
     </>
@@ -692,7 +972,11 @@ function CompassDawn({ slug }: { slug: string }) {
         <circle r="34" strokeWidth="0.7" opacity="0.55" />
         {[0, 45, 90, 135].map((deg) => (
           <g key={deg} transform={`rotate(${deg})`}>
-            <polygon points="0,-46 4,0 0,46 -4,0" fill="#0e2848" opacity={deg % 90 === 0 ? 0.9 : 0.5} />
+            <polygon
+              points="0,-46 4,0 0,46 -4,0"
+              fill="#0e2848"
+              opacity={deg % 90 === 0 ? 0.9 : 0.5}
+            />
           </g>
         ))}
         <circle r="3" fill="#0e2848" />
@@ -730,10 +1014,13 @@ export function PostCover({
   slug,
   title,
   className,
+  decorative = false,
 }: {
   slug: string;
   title: string;
   className?: string;
+  /** Hide from screen readers when the title is already next to it. */
+  decorative?: boolean;
 }) {
   const scene = sceneFor(slug, title);
   const Renderer = SCENES[scene];
@@ -741,8 +1028,9 @@ export function PostCover({
     <svg
       viewBox="0 0 320 200"
       preserveAspectRatio="xMidYMid slice"
-      role="img"
-      aria-label={title}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : title}
+      aria-hidden={decorative || undefined}
       className={className}
     >
       <Renderer slug={slug} />
