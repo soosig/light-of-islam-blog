@@ -48,8 +48,8 @@ Since 2022 he has run the YouTube channel Perspective Learning Zone, and this si
 From 2024 to 2026 he lectured in GIKI's Department of Chemical Engineering, teaching thermodynamics, environmental engineering and the principles of the field, and running workshops on financial literacy, IELTS, CV writing and study abroad. Before that he taught O and A Level mathematics, chemistry and physics in Lahore, served as an academic advisor and career counsellor at City School Paragon, and spent several years guiding students through university applications abroad.`,
   perspective: `His channel is meant as a learning zone that goes beyond the headlines: critical analysis of global affairs and geopolitics, the social and economic questions facing Pakistan and the wider world, and reviews of the books that shape how we think. His writing reads technology, media, modern ideologies and the end times through the Quran and the Sunnah.`,
 
-  /** Portrait file in /public (taken from his LinkedIn profile photo). */
-  portrait: "hamza-nasir.jpg" as string | null,
+  /** Portrait file in /public (photo supplied by Talha). */
+  portrait: "hamza-nasir-desk.jpg" as string | null,
 
   /** Public contact email. Leave empty to hide email on the site. */
   email: "",
