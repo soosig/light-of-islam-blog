@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WritingsRouteImport } from './routes/writings'
 import { Route as UnseenRouteImport } from './routes/unseen'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -19,8 +20,17 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VideosIndexRouteImport } from './routes/videos.index'
+import { Route as TopicsIndexRouteImport } from './routes/topics.index'
+import { Route as VideosIdRouteImport } from './routes/videos.$id'
+import { Route as TopicsSlugRouteImport } from './routes/topics.$slug'
 import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
 
+const WritingsRoute = WritingsRouteImport.update({
+  id: '/writings',
+  path: '/writings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UnseenRoute = UnseenRouteImport.update({
   id: '/unseen',
   path: '/unseen',
@@ -71,6 +81,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosIndexRoute = VideosIndexRouteImport.update({
+  id: '/videos/',
+  path: '/videos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TopicsIndexRoute = TopicsIndexRouteImport.update({
+  id: '/topics/',
+  path: '/topics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosIdRoute = VideosIdRouteImport.update({
+  id: '/videos/$id',
+  path: '/videos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TopicsSlugRoute = TopicsSlugRouteImport.update({
+  id: '/topics/$slug',
+  path: '/topics/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticleSlugRoute = ArticleSlugRouteImport.update({
   id: '/article/$slug',
   path: '/article/$slug',
@@ -88,7 +118,12 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unseen': typeof UnseenRoute
+  '/writings': typeof WritingsRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/topics/$slug': typeof TopicsSlugRoute
+  '/videos/$id': typeof VideosIdRoute
+  '/topics/': typeof TopicsIndexRoute
+  '/videos/': typeof VideosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,7 +136,12 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unseen': typeof UnseenRoute
+  '/writings': typeof WritingsRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/topics/$slug': typeof TopicsSlugRoute
+  '/videos/$id': typeof VideosIdRoute
+  '/topics': typeof TopicsIndexRoute
+  '/videos': typeof VideosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -115,7 +155,12 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unseen': typeof UnseenRoute
+  '/writings': typeof WritingsRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/topics/$slug': typeof TopicsSlugRoute
+  '/videos/$id': typeof VideosIdRoute
+  '/topics/': typeof TopicsIndexRoute
+  '/videos/': typeof VideosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -130,7 +175,12 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/unseen'
+    | '/writings'
     | '/article/$slug'
+    | '/topics/$slug'
+    | '/videos/$id'
+    | '/topics/'
+    | '/videos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,7 +193,12 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/unseen'
+    | '/writings'
     | '/article/$slug'
+    | '/topics/$slug'
+    | '/videos/$id'
+    | '/topics'
+    | '/videos'
   id:
     | '__root__'
     | '/'
@@ -156,7 +211,12 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/unseen'
+    | '/writings'
     | '/article/$slug'
+    | '/topics/$slug'
+    | '/videos/$id'
+    | '/topics/'
+    | '/videos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -170,11 +230,23 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnseenRoute: typeof UnseenRoute
+  WritingsRoute: typeof WritingsRoute
   ArticleSlugRoute: typeof ArticleSlugRoute
+  TopicsSlugRoute: typeof TopicsSlugRoute
+  VideosIdRoute: typeof VideosIdRoute
+  TopicsIndexRoute: typeof TopicsIndexRoute
+  VideosIndexRoute: typeof VideosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/writings': {
+      id: '/writings'
+      path: '/writings'
+      fullPath: '/writings'
+      preLoaderRoute: typeof WritingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/unseen': {
       id: '/unseen'
       path: '/unseen'
@@ -245,6 +317,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/videos/': {
+      id: '/videos/'
+      path: '/videos'
+      fullPath: '/videos/'
+      preLoaderRoute: typeof VideosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topics/': {
+      id: '/topics/'
+      path: '/topics'
+      fullPath: '/topics/'
+      preLoaderRoute: typeof TopicsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos/$id': {
+      id: '/videos/$id'
+      path: '/videos/$id'
+      fullPath: '/videos/$id'
+      preLoaderRoute: typeof VideosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topics/$slug': {
+      id: '/topics/$slug'
+      path: '/topics/$slug'
+      fullPath: '/topics/$slug'
+      preLoaderRoute: typeof TopicsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/article/$slug': {
       id: '/article/$slug'
       path: '/article/$slug'
@@ -266,8 +366,23 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnseenRoute: UnseenRoute,
+  WritingsRoute: WritingsRoute,
   ArticleSlugRoute: ArticleSlugRoute,
+  TopicsSlugRoute: TopicsSlugRoute,
+  VideosIdRoute: VideosIdRoute,
+  TopicsIndexRoute: TopicsIndexRoute,
+  VideosIndexRoute: VideosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

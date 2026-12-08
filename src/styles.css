@@ -34,123 +34,228 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-arabic: "Amiri", "Scheherazade New", serif;
 }
 
+/*
+ * Palette: warm paper, near-black ink, one deep green accent and a muted
+ * brass used only for thin rules and small labels. Every text colour below
+ * meets WCAG AA on its background.
+ */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.99 0.003 85);
-  --foreground: oklch(0.16 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.02 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.02 160);
-  --primary: oklch(0.28 0.08 160);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.96 0.01 85);
-  --secondary-foreground: oklch(0.2 0.05 160);
-  --muted: oklch(0.95 0.012 85);
-  --muted-foreground: oklch(0.42 0.025 160);
-  --accent: oklch(0.74 0.14 78);
-  --accent-foreground: oklch(0.16 0.04 160);
-  --emerald: oklch(0.28 0.08 160);
-  --emerald-foreground: oklch(0.98 0.01 85);
-  --gold: oklch(0.74 0.14 78);
-  --gold-foreground: oklch(0.16 0.04 160);
-  --ink: oklch(0.13 0.015 160);
-  --ink-foreground: oklch(0.98 0.01 85);
-  --destructive: oklch(0.55 0.22 27);
+  --radius: 0.25rem;
+  --background: oklch(0.985 0.004 85);
+  --foreground: oklch(0.2 0.012 170);
+  --card: oklch(0.995 0.002 85);
+  --card-foreground: oklch(0.2 0.012 170);
+  --popover: oklch(0.995 0.002 85);
+  --popover-foreground: oklch(0.2 0.012 170);
+  --primary: oklch(0.4 0.07 168);
+  --primary-foreground: oklch(0.985 0.004 85);
+  --secondary: oklch(0.955 0.007 85);
+  --secondary-foreground: oklch(0.2 0.012 170);
+  --muted: oklch(0.955 0.007 85);
+  --muted-foreground: oklch(0.46 0.012 170);
+  --accent: oklch(0.955 0.007 85);
+  --accent-foreground: oklch(0.2 0.012 170);
+  --emerald: oklch(0.4 0.07 168);
+  --emerald-foreground: oklch(0.985 0.004 85);
+  --gold: oklch(0.55 0.08 70);
+  --gold-foreground: oklch(0.985 0.004 85);
+  --ink: oklch(0.2 0.012 170);
+  --ink-foreground: oklch(0.985 0.004 85);
+  --destructive: oklch(0.52 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.015 85);
-  --input: oklch(0.92 0.012 85);
-  --ring: oklch(0.74 0.14 78);
+  --border: oklch(0.9 0.008 85);
+  --input: oklch(0.88 0.008 85);
+  --ring: oklch(0.4 0.07 168);
 }
 
 .dark {
-  --background: oklch(0.13 0.015 160);
-  --foreground: oklch(0.96 0.008 85);
-  --card: oklch(0.17 0.02 160);
-  --card-foreground: oklch(0.96 0.008 85);
-  --popover: oklch(0.17 0.02 160);
-  --popover-foreground: oklch(0.96 0.008 85);
-  --primary: oklch(0.74 0.14 78);
-  --primary-foreground: oklch(0.13 0.02 160);
-  --secondary: oklch(0.22 0.03 160);
-  --secondary-foreground: oklch(0.96 0.008 85);
-  --muted: oklch(0.2 0.025 160);
-  --muted-foreground: oklch(0.7 0.018 85);
-  --accent: oklch(0.78 0.14 78);
-  --accent-foreground: oklch(0.13 0.02 160);
-  --emerald: oklch(0.45 0.1 160);
-  --emerald-foreground: oklch(0.98 0.01 85);
-  --gold: oklch(0.78 0.14 78);
-  --gold-foreground: oklch(0.13 0.02 160);
-  --ink: oklch(0.09 0.012 160);
-  --ink-foreground: oklch(0.96 0.008 85);
-  --border: oklch(0.28 0.025 160);
-  --input: oklch(0.28 0.025 160);
-  --ring: oklch(0.78 0.14 78);
+  --background: oklch(0.18 0.008 170);
+  --foreground: oklch(0.93 0.006 85);
+  --card: oklch(0.21 0.009 170);
+  --card-foreground: oklch(0.93 0.006 85);
+  --popover: oklch(0.21 0.009 170);
+  --popover-foreground: oklch(0.93 0.006 85);
+  --primary: oklch(0.78 0.08 168);
+  --primary-foreground: oklch(0.18 0.008 170);
+  --secondary: oklch(0.23 0.009 170);
+  --secondary-foreground: oklch(0.93 0.006 85);
+  --muted: oklch(0.23 0.009 170);
+  --muted-foreground: oklch(0.72 0.01 85);
+  --accent: oklch(0.23 0.009 170);
+  --accent-foreground: oklch(0.93 0.006 85);
+  --emerald: oklch(0.78 0.08 168);
+  --emerald-foreground: oklch(0.18 0.008 170);
+  --gold: oklch(0.75 0.08 75);
+  --gold-foreground: oklch(0.18 0.008 170);
+  --ink: oklch(0.13 0.008 170);
+  --ink-foreground: oklch(0.93 0.006 85);
+  --border: oklch(0.3 0.01 170);
+  --input: oklch(0.32 0.01 170);
+  --ring: oklch(0.78 0.08 168);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
-  .font-arabic { font-family: var(--font-arabic); direction: rtl; }
-  ::selection { background: var(--gold); color: var(--gold-foreground); }
-}
-
-@utility ornament-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: var(--gold);
-  &::before, &::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    max-width: 6rem;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+  .font-arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
-@utility gold-text {
-  background: linear-gradient(135deg, oklch(0.85 0.13 82), oklch(0.62 0.16 75));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility section-heading {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
+/* Small uppercase label used above section titles. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 600;
-  &::before {
-    content: "";
-    width: 2rem;
-    height: 1px;
-    background: var(--gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Content column widths. */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
   }
 }
 
-@utility card-hover {
-  transition: all 0.3s ease;
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--ink) 25%, transparent);
+@utility container-reading {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 42rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Long-form reading typography for article bodies. */
+@utility prose-article {
+  font-family: var(--font-serif);
+  font-size: 1.175rem;
+  line-height: 1.8;
+  color: color-mix(in oklab, var(--foreground) 92%, transparent);
+  & > * + * {
+    margin-top: 1.35em;
+  }
+  & h2 {
+    font-size: 1.65rem;
+    line-height: 1.3;
+    margin-top: 2.2em;
+    color: var(--foreground);
+  }
+  & h3 {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin-top: 1.8em;
+    color: var(--foreground);
+  }
+  & h2 + *,
+  & h3 + * {
+    margin-top: 0.75em;
+  }
+  & a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  & li + li {
+    margin-top: 0.45em;
+  }
+  & li::marker {
+    color: var(--muted-foreground);
+  }
+  & blockquote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25em;
+    font-style: italic;
+    color: var(--foreground);
+  }
+  & hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2.5em auto;
+    width: 6rem;
+  }
+  & img {
+    border-radius: var(--radius);
+  }
+  & code {
+    font-size: 0.9em;
+    background: var(--secondary);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    font-family: var(--font-sans);
+  }
+  & th,
+  & td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5em 0.6em;
+    text-align: left;
   }
 }

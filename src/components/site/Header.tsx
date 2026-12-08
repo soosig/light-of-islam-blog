@@ -1,17 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { NAV, SITE } from "@/content/site";
 
-const nav = [
-  { to: "/", label: "Home" },
-  { to: "/blog", label: "Research" },
-  { to: "/end-times", label: "End Times" },
-  { to: "/dajjal", label: "Dajjal Hub" },
-  { to: "/unseen", label: "Unseen World" },
-  { to: "/digital-addiction", label: "Digital" },
-  { to: "/resources", label: "Resources" },
-  { to: "/about", label: "About" },
-] as const;
+export function Wordmark({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <span className="flex flex-col leading-none">
+      <span
+        className={`font-display text-[1.4rem] font-semibold tracking-tight ${inverted ? "text-ink-foreground" : "text-foreground"}`}
+      >
+        {SITE.name}
+      </span>
+      <span
+        className={`mt-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] ${inverted ? "text-ink-foreground/70" : "text-muted-foreground"}`}
+      >
+        {SITE.descriptor}
+      </span>
+    </span>
+  );
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -31,57 +38,61 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="grid h-9 w-9 place-items-center rounded-sm bg-ink text-ink-foreground border border-gold/40">
-            <span className="font-display text-base font-semibold text-gold">IL</span>
-          </div>
-          <div className="leading-tight">
-            <div className="font-display text-lg font-semibold text-foreground tracking-tight">The Islamic Lens</div>
-            <div className="text-[9px] uppercase tracking-[0.3em] text-gold">Research · Reflection</div>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
+      >
+        Skip to content
+      </a>
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
+        <Link to="/" aria-label={`${SITE.name}, home`} onClick={() => setOpen(false)}>
+          <Wordmark />
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-0.5">
-          {nav.map((item) => (
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
+          {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              activeProps={{ className: "text-emerald" }}
-              inactiveProps={{ className: "text-foreground/70 hover:text-emerald" }}
-              className="px-3 py-2 text-sm font-medium transition-colors"
+              activeProps={{
+                className: "text-foreground after:bg-primary",
+                "aria-current": "page",
+              }}
+              inactiveProps={{
+                className: "text-muted-foreground hover:text-foreground after:bg-transparent",
+              }}
+              className="relative px-3 py-2 text-[0.9rem] font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-[1.05rem] after:h-0.5"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <button
-            aria-label="Search"
-            className="hidden sm:grid h-9 w-9 place-items-center rounded-full text-foreground/70 hover:bg-secondary hover:text-emerald transition"
+        <div className="flex items-center gap-1">
+          <Link
+            to="/writings"
+            aria-label="Search writings"
+            className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
           >
             <Search className="h-4 w-4" />
-          </button>
+          </Link>
           <button
-            aria-label="Toggle dark mode"
+            type="button"
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
             onClick={toggleDark}
-            className="grid h-9 w-9 place-items-center rounded-full text-foreground/70 hover:bg-secondary hover:text-emerald transition"
+            className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-          <Link
-            to="/contact"
-            className="hidden md:inline-flex items-center rounded-sm bg-emerald px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-foreground hover:brightness-110"
-          >
-            Subscribe
-          </Link>
           <button
-            aria-label="Open menu"
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 xl:hidden place-items-center rounded-full text-foreground/70 hover:bg-secondary"
+            className="grid h-9 w-9 lg:hidden place-items-center rounded-full text-foreground hover:bg-secondary"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -89,22 +100,27 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="xl:hidden border-t border-border/60 bg-background">
-          <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
-            {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-emerald" }}
-                inactiveProps={{ className: "text-foreground/80" }}
-                className="block rounded-md px-3 py-2 text-base font-medium hover:bg-secondary"
-              >
-                {item.label}
-              </Link>
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="lg:hidden border-t border-border bg-background"
+        >
+          <ul className="container-page py-3">
+            {NAV.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  activeOptions={{ exact: item.to === "/" }}
+                  activeProps={{ className: "text-primary" }}
+                  inactiveProps={{ className: "text-foreground" }}
+                  className="block border-b border-border/70 py-3 font-display text-lg last:border-0"
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </nav>
       )}
     </header>

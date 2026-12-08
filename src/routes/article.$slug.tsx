@@ -1,260 +1,234 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { Clock, Facebook, Link2, Linkedin, MessageCircle, Twitter } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { useEffect, useState } from "react";
+import { AUTHOR } from "@/content/site";
+import { articleQuery, articlesQuery, isAuthorArticle } from "@/lib/posts";
+import { formatDate } from "@/lib/format";
+import { absoluteUrl, pageHead } from "@/lib/seo";
+import { ArticleBody } from "@/components/site/ArticleBody";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { PostCover } from "@/components/site/PostCover";
-import type { Post } from "@/lib/blog-data";
-import { supabase } from "@/integrations/supabase/client";
-
-import quranImg from "@/assets/quran.jpg";
-import mosqueImg from "@/assets/mosque.jpg";
-import calligraphyImg from "@/assets/calligraphy.jpg";
-import historyImg from "@/assets/history.jpg";
-import prayerImg from "@/assets/prayer.jpg";
-import endTimesImg from "@/assets/end-times.jpg";
-import digitalImg from "@/assets/digital.jpg";
-import unseenImg from "@/assets/unseen.jpg";
-import transhumanismImg from "@/assets/transhumanism.jpg";
-import changingCreationImg from "@/assets/changing-creation.jpg";
-import pornographyImg from "@/assets/pornography.jpg";
-import educationImg from "@/assets/education.jpg";
-
-const imageMap: Record<string, string> = {
-  "quran.jpg": quranImg,
-  "mosque.jpg": mosqueImg,
-  "calligraphy.jpg": calligraphyImg,
-  "history.jpg": historyImg,
-  "prayer.jpg": prayerImg,
-  "end-times.jpg": endTimesImg,
-  "digital.jpg": digitalImg,
-  "unseen.jpg": unseenImg,
-  "transhumanism.jpg": transhumanismImg,
-  "changing-creation.jpg": changingCreationImg,
-  "pornography.jpg": pornographyImg,
-  "education.jpg": educationImg,
-};
-
-type PostRow = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  category: string;
-  category_slug: string;
-  author: string;
-  author_role: string | null;
-  image: string | null;
-  tags: string[] | null;
-  read_time: number;
-  featured: boolean;
-  trending: boolean;
-  published_at: string | null;
-};
-
-type PostWithContent = Post & { content: string };
-
-function rowToPost(r: PostRow): PostWithContent {
-  const img = (r.image && imageMap[r.image]) || quranImg;
-  return {
-    slug: r.slug,
-    title: r.title,
-    excerpt: r.excerpt,
-    content: r.content ?? "",
-    category: r.category,
-    categorySlug: r.category_slug,
-    author: r.author,
-    authorRole: r.author_role ?? "",
-    date: r.published_at
-      ? new Date(r.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-      : "",
-    readTime: r.read_time,
-    image: img,
-    tags: r.tags ?? [],
-    featured: r.featured,
-    trending: r.trending,
-  };
-}
-
-const POST_COLUMNS =
-  "slug,title,excerpt,content,category,category_slug,author,author_role,image,tags,read_time,featured,trending,published_at";
-
-async function fetchPostBySlug(slug: string): Promise<PostWithContent> {
-  const { data, error } = await supabase
-    .from("posts")
-    .select(POST_COLUMNS)
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle();
-  if (error) throw error;
-  if (!data) throw notFound();
-  return rowToPost(data as PostRow);
-}
-
-async function fetchRelated(categorySlug: string, excludeSlug: string): Promise<PostWithContent[]> {
-  const { data, error } = await supabase
-    .from("posts")
-    .select(POST_COLUMNS)
-    .eq("is_published", true)
-    .eq("category_slug", categorySlug)
-    .neq("slug", excludeSlug)
-    .order("published_at", { ascending: false })
-    .limit(3);
-  if (error) throw error;
-  return (data as PostRow[]).map(rowToPost);
-}
+import { SectionHeading } from "@/components/site/Section";
 
 export const Route = createFileRoute("/article/$slug")({
-  loader: async ({ params }) => {
-    const post = await fetchPostBySlug(params.slug);
-    return { post };
+  loader: async ({ context, params }) => {
+    const [article, list] = await Promise.all([
+      context.queryClient.ensureQueryData(articleQuery(params.slug)),
+      context.queryClient.ensureQueryData(articlesQuery),
+    ]);
+    if (!article) throw notFound();
+    const pool = list.articles.filter((a) => a.slug !== article.slug);
+    const sameTopic = pool.filter((a) => a.categorySlug === article.categorySlug);
+    const related = [
+      ...sameTopic,
+      ...pool.filter((a) => a.categorySlug !== article.categorySlug),
+    ].slice(0, 3);
+    return { article, related };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.post.title} — The Islamic Lens` },
-          { name: "description", content: loaderData.post.excerpt },
-          { property: "og:title", content: loaderData.post.title },
-          { property: "og:description", content: loaderData.post.excerpt },
-          { property: "og:type", content: "article" },
-          { property: "og:image", content: loaderData.post.image },
-        ]
-      : [{ title: "Article — The Islamic Lens" }],
-    links: loaderData ? [{ rel: "canonical", href: `/article/${loaderData.post.slug}` }] : [],
-  }),
+  head: ({ loaderData, params }) => {
+    if (!loaderData)
+      return pageHead({
+        title: "Article not found",
+        path: `/article/${params.slug}`,
+        noindex: true,
+      });
+    const a = loaderData.article;
+    const url = absoluteUrl(`/article/${a.slug}`);
+    return pageHead({
+      title: a.title,
+      description: a.excerpt,
+      path: `/article/${a.slug}`,
+      image: a.image,
+      type: "article",
+      publishedAt: a.publishedAt,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: a.title,
+        description: a.excerpt,
+        author: { "@type": "Person", name: a.author, url: absoluteUrl("/about") },
+        ...(a.publishedAt ? { datePublished: a.publishedAt } : {}),
+        articleSection: a.category,
+        keywords: a.tags.join(", "),
+        mainEntityOfPage: url,
+      },
+    });
+  },
   notFoundComponent: () => (
-    <div className="mx-auto max-w-2xl px-4 py-32 text-center">
-      <h1 className="font-display text-4xl">Article not found</h1>
-      <Link to="/blog" className="mt-6 inline-block text-emerald hover:text-gold">← Back to research</Link>
+    <div className="container-reading py-28 text-center">
+      <p className="eyebrow">Not found</p>
+      <h1 className="mt-3 font-display text-4xl">This article could not be found</h1>
+      <Link to="/writings" className="mt-6 inline-block text-primary hover:underline">
+        Browse all writings
+      </Link>
     </div>
   ),
   errorComponent: () => (
-    <div className="mx-auto max-w-2xl px-4 py-32 text-center">
-      <h1 className="font-display text-3xl">Something went wrong loading this article.</h1>
+    <div className="container-reading py-28 text-center">
+      <h1 className="font-display text-3xl">This article didn't load</h1>
+      <p className="mt-3 text-muted-foreground">Please try again in a moment.</p>
+      <Link to="/writings" className="mt-6 inline-block text-primary hover:underline">
+        Browse all writings
+      </Link>
     </div>
   ),
   component: ArticlePage,
 });
 
+function ShareLinks({ title, path }: { title: string; path: string }) {
+  const url = absoluteUrl(path);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+  const enc = encodeURIComponent;
+  const links = [
+    { label: "X", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}` },
+    { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
+    { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} ${url}`)}` },
+    { label: "Email", href: `mailto:?subject=${enc(title)}&body=${enc(url)}` },
+  ];
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <span className="eyebrow !text-muted-foreground">Share</span>
+      {links.map((l) => (
+        <a
+          key={l.label}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground/80 hover:text-primary hover:underline"
+        >
+          {l.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        onClick={() => navigator.clipboard?.writeText(url).then(() => setCopied(true))}
+        className="text-foreground/80 hover:text-primary hover:underline"
+      >
+        {copied ? "Link copied" : "Copy link"}
+      </button>
+    </div>
+  );
+}
+
 function ArticlePage() {
-  const { post } = Route.useLoaderData();
-  const { data: related = [] } = useQuery({
-    queryKey: ["related-posts", post.categorySlug, post.slug],
-    queryFn: () => fetchRelated(post.categorySlug, post.slug),
-  });
+  const { article: a, related } = Route.useLoaderData();
+  const date = formatDate(a.publishedAt);
+  const byAuthor = isAuthorArticle(a);
 
   return (
     <>
-      {/* HERO */}
-      <section className="border-b border-border bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <Link to="/blog" className="text-xs uppercase tracking-[0.3em] text-gold font-semibold">
-            ← {post.category}
-          </Link>
-          <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1]">{post.title}</h1>
-          <p className="mt-6 text-lg text-ink-foreground/80 leading-relaxed">{post.excerpt}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-ink-foreground/70">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-emerald to-gold grid place-items-center text-xs font-display text-emerald-foreground">
-                {post.author.split(" ").map((s: string)=>s[0]).slice(0,2).join("")}
-              </div>
-              <div>
-                <div className="font-semibold text-ink-foreground">{post.author}</div>
-                {post.authorRole && <div className="text-xs">{post.authorRole}</div>}
-              </div>
-            </div>
-            {post.date && <><span className="text-ink-foreground/30">|</span><span>{post.date}</span></>}
-            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {post.readTime} min read</span>
-          </div>
-        </div>
-        <div className="mx-auto max-w-5xl">
-          <PostCover slug={post.slug} title={post.title} className="w-full aspect-[16/9] object-cover" />
-        </div>
-      </section>
-
-      {/* CONTENT */}
-      <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16">
-        <article className="prose-content space-y-6 text-foreground/85 leading-relaxed">
-          {post.content ? (
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                h1: ({ children }) => <h1 className="font-display text-4xl text-foreground mt-10">{children}</h1>,
-                h2: ({ children }) => <h2 className="font-display text-3xl text-foreground mt-10">{children}</h2>,
-                h3: ({ children }) => <h3 className="font-display text-2xl text-foreground mt-8">{children}</h3>,
-                p: ({ children }) => <p className="leading-relaxed">{children}</p>,
-                strong: ({ children }) => <strong className="text-foreground font-semibold">{children}</strong>,
-                em: ({ children }) => <em className="italic">{children}</em>,
-                ul: ({ children }) => <ul className="list-disc pl-6 space-y-2">{children}</ul>,
-                ol: ({ children }) => <ol className="list-decimal pl-6 space-y-2">{children}</ol>,
-                blockquote: ({ children }) => (
-                  <blockquote className="border-l-4 border-gold bg-secondary/50 p-6 not-italic">{children}</blockquote>
-                ),
-                a: ({ href, children }) => (
-                  <a href={href} className="text-emerald underline hover:text-gold" target="_blank" rel="noopener noreferrer">{children}</a>
-                ),
-                hr: () => <hr className="my-8 border-border" />,
-              }}
+      <article>
+        <header className="container-reading pt-14 sm:pt-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <Link to="/writings" className="hover:text-foreground">
+              Writings
+            </Link>
+            <span aria-hidden> / </span>
+            <Link
+              to="/topics/$slug"
+              params={{ slug: a.categorySlug }}
+              className="hover:text-foreground"
             >
-              {post.content}
-            </ReactMarkdown>
-          ) : (
-            <p className="text-muted-foreground italic">This article has no content yet.</p>
+              {a.category}
+            </Link>
+          </nav>
+          <h1 className="mt-5 font-display text-[2.4rem] leading-[1.12] tracking-tight sm:text-5xl">
+            {a.title}
+          </h1>
+          {a.excerpt && (
+            <p className="mt-5 font-serif text-xl leading-relaxed text-muted-foreground">
+              {a.excerpt}
+            </p>
           )}
-
-          {post.tags.length > 0 && (
-            <div className="mt-10 flex flex-wrap gap-2 pt-6 border-t border-border">
-              {post.tags.map((t: string) => (
-                <span key={t} className="rounded-sm bg-secondary px-3 py-1 text-xs font-medium text-foreground/70">#{t}</span>
-              ))}
-            </div>
-          )}
-
-          {/* Share */}
-          <div className="mt-8 flex items-center gap-3 pt-6 border-t border-border">
-            <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Share</span>
-            {[Twitter, Facebook, Linkedin, Link2].map((Icon, i) => (
-              <button key={i} aria-label="Share" className="grid h-9 w-9 place-items-center rounded-full border border-border hover:border-gold hover:text-gold transition">
-                <Icon className="h-4 w-4" />
-              </button>
-            ))}
+          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-border py-4 text-sm">
+            {byAuthor ? (
+              <Link to="/about" className="font-semibold hover:text-primary">
+                {a.author}
+              </Link>
+            ) : (
+              <span className="font-semibold">{a.author}</span>
+            )}
+            {date && (
+              <>
+                <span aria-hidden className="text-muted-foreground">
+                  ·
+                </span>
+                <time dateTime={a.publishedAt ?? undefined} className="text-muted-foreground">
+                  {date}
+                </time>
+              </>
+            )}
+            <span aria-hidden className="text-muted-foreground">
+              ·
+            </span>
+            <span className="text-muted-foreground">{a.readTime} min read</span>
           </div>
-        </article>
-      </section>
+        </header>
 
-      {/* COMMENTS */}
-      <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="rounded-lg border border-border bg-card p-8">
-          <div className="flex items-center gap-2 text-gold">
-            <MessageCircle className="h-4 w-4" />
-            <p className="text-xs uppercase tracking-[0.3em] font-semibold">Discussion</p>
-          </div>
-          <h2 className="mt-3 font-display text-2xl">Comments are moderated</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            We welcome thoughtful, evidence-based discussion. Please be respectful — comments are
-            reviewed before publication.
-          </p>
-          <textarea
-            rows={4}
-            placeholder="Share your reflection…"
-            className="mt-5 w-full rounded-sm border border-border bg-background p-4 text-sm focus:outline-none focus:border-gold"
+        <div className="mx-auto mt-10 max-w-4xl px-0 sm:px-8">
+          <PostCover
+            slug={a.slug}
+            title={a.title}
+            decorative
+            className="aspect-[16/8] w-full sm:rounded-sm"
           />
-          <button className="mt-3 rounded-sm bg-emerald px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-foreground hover:brightness-110">
-            Submit Comment
-          </button>
         </div>
-      </section>
 
-      {/* RELATED */}
+        <div className="container-reading mt-12">
+          <ArticleBody content={a.content} blocks={a.body} />
+
+          {a.tags.length > 0 && (
+            <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
+              {a.tags.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-8 border-t border-border pt-6">
+            <ShareLinks title={a.title} path={`/article/${a.slug}`} />
+          </div>
+
+          {byAuthor && (
+            <aside className="mt-10 rounded-sm bg-secondary/70 p-6">
+              <p className="eyebrow">About the author</p>
+              <p className="mt-2 font-display text-xl">{AUTHOR.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{AUTHOR.role}</p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+                <Link to="/about" className="text-primary hover:underline">
+                  About
+                </Link>
+                <Link to="/writings" className="text-primary hover:underline">
+                  All writings
+                </Link>
+                <Link to="/videos" className="text-primary hover:underline">
+                  Videos
+                </Link>
+              </div>
+            </aside>
+          )}
+        </div>
+      </article>
+
       {related.length > 0 && (
-        <section className="border-t border-border bg-secondary/30">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-            <p className="section-heading">Continue Reading</p>
-            <h2 className="mt-3 font-display text-3xl">Related Research</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p) => <ArticleCard key={p.slug} post={p} />)}
-            </div>
+        <section className="container-page mt-20">
+          <SectionHeading
+            title="Continue reading"
+            link={{ to: "/writings", label: "All writings" }}
+          />
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <ArticleCard key={r.slug} article={r} />
+            ))}
           </div>
         </section>
       )}
