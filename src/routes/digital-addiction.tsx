@@ -53,6 +53,7 @@ function Digital() {
       topicSlug="digital"
       match={(a) => a.tags.some((t) => t.toLowerCase() === "digital")}
       articles={articles}
+      image={digitalImg}
     />
   );
 }

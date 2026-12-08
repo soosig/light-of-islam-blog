@@ -53,6 +53,7 @@ function Unseen() {
       items={topics}
       topicSlug="unseen"
       articles={articles}
+      image={unseenImg}
     />
   );
 }

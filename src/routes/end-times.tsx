@@ -54,6 +54,7 @@ function EndTimes() {
       numbered
       topicSlug="end-times"
       articles={articles}
+      image={endTimesImg}
     />
   );
 }

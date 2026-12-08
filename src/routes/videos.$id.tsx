@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { topicInfo } from "@/content/topics";
+import { StarMark } from "@/components/site/Ornament";
 import { youtubeChannelUrl } from "@/content/site";
 import { embedUrl, findVideo, isSample, thumbnailUrl, videos, watchUrl } from "@/lib/videos";
 import { formatDate } from "@/lib/format";
@@ -92,7 +93,8 @@ function VideoPage() {
               className="h-full w-full"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-border px-6 text-center text-muted-foreground">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-gold/30 bg-geometric px-6 text-center text-muted-foreground">
+              <StarMark className="h-7 w-7 text-gold" />
               <span className="font-display text-2xl sm:text-3xl">Sample video</span>
               <span className="max-w-md text-sm">
                 This is placeholder content. The player will appear here once a real YouTube link is

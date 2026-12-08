@@ -53,6 +53,7 @@ function DajjalGuide() {
       topicSlug="end-times"
       match={(a) => a.slug.includes("dajjal") || a.tags.some((t) => t.toLowerCase() === "dajjal")}
       articles={articles}
+      image={endTimesImg}
     />
   );
 }

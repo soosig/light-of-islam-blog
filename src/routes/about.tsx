@@ -55,24 +55,26 @@ function AboutPage() {
 
   return (
     <>
-      <header className="container-page grid gap-10 pt-14 pb-12 sm:pt-20 md:grid-cols-[1fr_16rem] md:items-end">
-        <div>
-          <p className="eyebrow">About</p>
-          <h1 className="mt-3 font-display text-5xl leading-[1.05] sm:text-6xl">{AUTHOR.name}</h1>
-          <p className="mt-3 text-lg text-muted-foreground">{AUTHOR.role}</p>
-        </div>
-        {portrait ? (
-          <img
-            src={portrait}
-            alt={`Portrait of ${AUTHOR.name}`}
-            className="aspect-[4/5] w-full rounded-sm object-cover"
-          />
-        ) : (
-          <div className="hidden aspect-[4/5] w-full place-items-center rounded-sm border border-dashed border-border bg-secondary/50 p-4 text-center text-xs uppercase tracking-[0.14em] text-muted-foreground md:grid">
-            Portrait to be added
+      <div className="mb-4 border-b border-gold/25 bg-secondary/40 bg-geometric">
+        <header className="container-page grid gap-10 pt-14 pb-12 sm:pt-20 md:grid-cols-[1fr_16rem] md:items-end">
+          <div>
+            <p className="eyebrow">About</p>
+            <h1 className="mt-3 font-display text-5xl leading-[1.05] sm:text-6xl">{AUTHOR.name}</h1>
+            <p className="mt-3 text-lg text-muted-foreground">{AUTHOR.role}</p>
           </div>
-        )}
-      </header>
+          {portrait ? (
+            <img
+              src={portrait}
+              alt={`Portrait of ${AUTHOR.name}`}
+              className="aspect-[4/5] w-full rounded-sm object-cover"
+            />
+          ) : (
+            <div className="hidden aspect-[4/5] w-full place-items-center rounded-sm border border-dashed border-gold/50 bg-background/80 p-4 text-center text-xs uppercase tracking-[0.14em] text-muted-foreground md:grid">
+              Portrait to be added
+            </div>
+          )}
+        </header>
+      </div>
 
       <div className="container-page">
         <Block
