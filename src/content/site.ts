@@ -31,19 +31,25 @@ export const SITE = {
 
 export const AUTHOR = {
   name: "Hamza Nasir",
-  /** Taken from the bylines on the existing articles. */
-  role: "Independent Researcher",
+  /** Summarised from his LinkedIn headline. */
+  role: "Writer, Educator & YouTuber",
 
   /**
    * About page sections. `null` renders a visible "to be added" placeholder.
    * Write each as plain paragraphs separated by a blank line.
+   * The current text is drawn from his LinkedIn profile
+   * (linkedin.com/in/hamza-nasir-285814386) and should be checked by him.
    */
-  introduction: null as string | null,
-  background: null as string | null,
-  perspective: null as string | null,
+  introduction: `Hamza Nasir is a chemical engineer, teacher and writer from Pakistan. He is a former lecturer in chemical engineering at the Ghulam Ishaq Khan Institute (GIKI), and today works as a foreign education consultant and career counsellor, mentoring students who want to study abroad.
 
-  /** Optional portrait. Put the file in /public and give its file name, e.g. "hamza.jpg". */
-  portrait: null as string | null,
+Since 2022 he has run the YouTube channel Perspective Learning Zone, and this site gathers his essays and videos in one place.`,
+  background: `He studied chemical engineering at GIKI (BS, 2014 to 2018) and went on to a master's degree in Advanced Chemical Engineering at the University of Strathclyde (2021 to 2022), where his dissertation looked at new ways of generating energy, including electricity from salinity gradients.
+
+From 2024 to 2026 he lectured in GIKI's Department of Chemical Engineering, teaching thermodynamics, environmental engineering and the principles of the field, and running workshops on financial literacy, IELTS, CV writing and study abroad. Before that he taught O and A Level mathematics, chemistry and physics in Lahore, served as an academic advisor and career counsellor at City School Paragon, and spent several years guiding students through university applications abroad.`,
+  perspective: `His channel is meant as a learning zone that goes beyond the headlines: critical analysis of global affairs and geopolitics, the social and economic questions facing Pakistan and the wider world, and reviews of the books that shape how we think. His writing reads technology, media, modern ideologies and the end times through the Quran and the Sunnah.`,
+
+  /** Portrait file in /public (taken from his LinkedIn profile photo). */
+  portrait: "hamza-nasir.jpg" as string | null,
 
   /** Public contact email. Leave empty to hide email on the site. */
   email: "",
@@ -54,10 +60,11 @@ export const AUTHOR = {
  * Add the real addresses when they are ready.
  */
 export const SOCIAL_LINKS: {
-  label: "YouTube" | "X" | "Instagram" | "Facebook" | "Telegram";
+  label: "YouTube" | "LinkedIn" | "X" | "Instagram" | "Facebook" | "Telegram";
   url: string;
 }[] = [
   { label: "YouTube", url: "https://www.youtube.com/@hamzanasir3068" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/hamza-nasir-285814386/" },
   { label: "X", url: "" },
   { label: "Instagram", url: "" },
   { label: "Facebook", url: "" },
