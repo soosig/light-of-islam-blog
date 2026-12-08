@@ -25,6 +25,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
+  --color-gold-bright: var(--gold-bright);
   --color-emerald: var(--emerald);
   --color-emerald-foreground: var(--emerald-foreground);
   --color-ink: var(--ink);
@@ -63,10 +64,11 @@
   --accent-foreground: oklch(0.2 0.012 170);
   --emerald: oklch(0.4 0.07 168);
   --emerald-foreground: oklch(0.985 0.004 85);
-  --gold: oklch(0.55 0.08 70);
+  --gold: oklch(0.52 0.095 72);
   --gold-foreground: oklch(0.985 0.004 85);
-  --ink: oklch(0.2 0.012 170);
-  --ink-foreground: oklch(0.985 0.004 85);
+  --gold-bright: oklch(0.8 0.12 82);
+  --ink: oklch(0.2 0.03 165);
+  --ink-foreground: oklch(0.97 0.01 85);
   --destructive: oklch(0.52 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.9 0.008 85);
@@ -91,8 +93,9 @@
   --accent-foreground: oklch(0.93 0.006 85);
   --emerald: oklch(0.78 0.08 168);
   --emerald-foreground: oklch(0.18 0.008 170);
-  --gold: oklch(0.75 0.08 75);
+  --gold: oklch(0.76 0.1 78);
   --gold-foreground: oklch(0.18 0.008 170);
+  --gold-bright: oklch(0.82 0.12 82);
   --ink: oklch(0.13 0.008 170);
   --ink-foreground: oklch(0.93 0.006 85);
   --border: oklch(0.3 0.01 170);
@@ -146,14 +149,29 @@
   }
 }
 
-/* Small uppercase label used above section titles. */
+/* Small uppercase label used above section titles, led by a short gold rule. */
 @utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--gold);
+  &::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+/* Faint tiled eight-point-star lattice for quiet surfaces. */
+@utility bg-geometric {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a07c3c' stroke-opacity='0.22' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 28h14M42 28h14M28 0v14M28 42v14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
 }
 
 /* Content column widths. */

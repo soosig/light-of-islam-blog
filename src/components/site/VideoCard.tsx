@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { isSample, thumbnailUrl, type Video } from "@/lib/videos";
 import { topicInfo } from "@/content/topics";
+import { StarMark } from "@/components/site/Ornament";
 
 export function SampleBadge() {
   return (
@@ -26,7 +27,8 @@ export function VideoThumb({ video, large = false }: { video: Video; large?: boo
           className="h-full w-full object-cover"
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-border text-muted-foreground">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-gold/30 bg-geometric text-muted-foreground">
+          <StarMark className={large ? "h-6 w-6 text-gold" : "h-4 w-4 text-gold"} />
           <span className={`font-display ${large ? "text-2xl" : "text-base"}`}>Sample video</span>
           <span className="text-[0.7rem] uppercase tracking-[0.16em]">Placeholder thumbnail</span>
         </div>

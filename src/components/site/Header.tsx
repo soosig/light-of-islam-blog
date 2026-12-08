@@ -5,16 +5,24 @@ import { NAV, SITE } from "@/content/site";
 
 export function Wordmark({ inverted = false }: { inverted?: boolean }) {
   return (
-    <span className="flex flex-col leading-none">
+    <span className="flex items-center gap-3">
       <span
-        className={`font-display text-[1.4rem] font-semibold tracking-tight ${inverted ? "text-ink-foreground" : "text-foreground"}`}
+        aria-hidden
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-sm border border-gold/60 bg-ink font-display text-[0.95rem] font-semibold text-gold-bright"
       >
-        {SITE.name}
+        HN
       </span>
-      <span
-        className={`mt-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] ${inverted ? "text-ink-foreground/70" : "text-muted-foreground"}`}
-      >
-        {SITE.descriptor}
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-display text-[1.4rem] font-semibold tracking-tight ${inverted ? "text-ink-foreground" : "text-foreground"}`}
+        >
+          {SITE.name}
+        </span>
+        <span
+          className={`mt-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] ${inverted ? "text-ink-foreground/70" : "text-muted-foreground"}`}
+        >
+          {SITE.descriptor}
+        </span>
       </span>
     </span>
   );

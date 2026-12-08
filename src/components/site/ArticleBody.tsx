@@ -4,14 +4,14 @@ import type { ContentBlock } from "@/lib/blog-data";
 
 function Scripture({ arabic, text, source }: { arabic?: string; text: string; source: string }) {
   return (
-    <figure className="not-italic border-y border-border py-6 text-center">
+    <figure className="not-italic border-y border-gold/40 py-6 text-center">
       {arabic && (
         <p className="font-arabic text-[1.65rem] leading-[2.1] text-foreground">{arabic}</p>
       )}
       <blockquote className="!border-0 !p-0 mt-3 font-serif text-lg italic text-foreground">
         “{text}”
       </blockquote>
-      <figcaption className="mt-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <figcaption className="mt-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-gold">
         {source}
       </figcaption>
     </figure>

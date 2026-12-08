@@ -8,6 +8,7 @@ import { ArticleBody } from "@/components/site/ArticleBody";
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { PostCover } from "@/components/site/PostCover";
 import { SectionHeading } from "@/components/site/Section";
+import { OrnamentDivider } from "@/components/site/Ornament";
 
 export const Route = createFileRoute("/article/$slug")({
   loader: async ({ context, params }) => {
@@ -180,6 +181,7 @@ function ArticlePage() {
 
         <div className="container-reading mt-12">
           <ArticleBody content={a.content} blocks={a.body} />
+          <OrnamentDivider className="mt-14" />
 
           {a.tags.length > 0 && (
             <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
@@ -199,7 +201,7 @@ function ArticlePage() {
           </div>
 
           {byAuthor && (
-            <aside className="mt-10 rounded-sm bg-secondary/70 p-6">
+            <aside className="mt-10 rounded-sm border border-gold/25 bg-secondary/60 bg-geometric p-6">
               <p className="eyebrow">About the author</p>
               <p className="mt-2 font-display text-xl">{AUTHOR.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{AUTHOR.role}</p>

@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SITE, AUTHOR } from "@/content/site";
+import { hadithSpotlight, verseOfReflection } from "@/content/scripture";
+import { OrnamentDivider, PatternBand, StarMark } from "@/components/site/Ornament";
 import { topicInfo } from "@/content/topics";
 import { articlesQuery, topicsFromArticles, type Article } from "@/lib/posts";
 import { videos, videoTopics } from "@/lib/videos";
@@ -92,33 +94,48 @@ function Home() {
   return (
     <>
       {/* Introduction */}
-      <section className="border-b border-border">
-        <div className="container-page py-16 sm:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow">{AUTHOR.role}</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              {SITE.name}
-            </h1>
-            <p className="mt-6 max-w-xl font-serif text-xl leading-relaxed text-foreground/80 sm:text-[1.35rem]">
-              {SITE.tagline}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3 text-sm font-medium">
-              <Link
-                to="/writings"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-primary-foreground hover:opacity-90"
-              >
-                Read the writings <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                to="/videos"
-                className="inline-flex items-center gap-2 rounded-sm border border-foreground/25 px-5 py-3 hover:bg-secondary"
-              >
-                Watch the videos
-              </Link>
-            </div>
+      <PatternBand>
+        <div className="container-page py-20 text-center sm:py-28">
+          <p
+            className="font-arabic mx-auto max-w-3xl text-2xl leading-[2.1] text-gold-bright sm:text-3xl"
+            lang="ar"
+          >
+            {verseOfReflection.arabic}
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl font-serif text-lg italic text-ink-foreground/85">
+            “{verseOfReflection.translation}”
+          </p>
+          <p className="mt-2 text-xs uppercase tracking-[0.2em] text-gold-bright/90">
+            {verseOfReflection.reference}
+          </p>
+
+          <OrnamentDivider className="mt-12 !text-gold-bright" />
+
+          <h1 className="mt-10 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            {SITE.name}
+          </h1>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold-bright">
+            {AUTHOR.role}
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl font-serif text-xl leading-relaxed text-ink-foreground/85 sm:text-[1.3rem]">
+            {SITE.tagline}
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3 text-sm font-medium">
+            <Link
+              to="/writings"
+              className="inline-flex items-center gap-2 rounded-sm bg-gold-bright px-6 py-3 text-ink hover:brightness-105"
+            >
+              Read the writings <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              to="/videos"
+              className="inline-flex items-center gap-2 rounded-sm border border-gold-bright/50 px-6 py-3 text-gold-bright hover:bg-gold-bright/10"
+            >
+              Watch the videos
+            </Link>
           </div>
         </div>
-      </section>
+      </PatternBand>
 
       {/* Featured writings */}
       {lead && (
@@ -170,7 +187,10 @@ function Home() {
                 params={{ slug: t.slug }}
                 className="group flex items-baseline justify-between gap-4 py-4"
               >
-                <span className="font-display text-lg group-hover:text-primary">{t.name}</span>
+                <span className="flex items-center gap-2.5 font-display text-lg group-hover:text-primary">
+                  <StarMark className="h-3 w-3 shrink-0 text-gold" />
+                  {t.name}
+                </span>
                 <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
                   {t.total}
                 </span>
@@ -178,6 +198,40 @@ function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Quran & Sunnah */}
+      <section className="mt-20 border-y border-gold/25 bg-secondary/50 bg-geometric">
+        <div className="container-page py-16">
+          <div className="text-center">
+            <p className="eyebrow">From the wellsprings</p>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl">Returning to the source</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              { label: "From the Quran", ...verseOfReflection },
+              { label: "From the Sunnah", ...hadithSpotlight },
+            ].map((q) => (
+              <figure
+                key={q.label}
+                className="rounded-sm border border-gold/30 bg-background/95 p-8 text-center"
+              >
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-gold">
+                  {q.label}
+                </p>
+                <p className="font-arabic mt-5 text-[1.7rem] leading-[2.1]" lang="ar">
+                  {q.arabic}
+                </p>
+                <blockquote className="mt-4 font-serif text-lg italic text-foreground/85">
+                  “{q.translation}”
+                </blockquote>
+                <figcaption className="mt-3 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  {q.reference}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* About */}

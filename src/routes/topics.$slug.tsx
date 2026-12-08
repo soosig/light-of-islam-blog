@@ -43,24 +43,26 @@ function TopicPage() {
   const { topic, writings, videos: vids } = Route.useLoaderData();
   return (
     <>
-      <header className="container-page pt-14 pb-10 sm:pt-20">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link to="/topics" className="hover:text-foreground">
-            Topics
-          </Link>
-        </nav>
-        <h1 className="mt-4 font-display text-4xl leading-[1.1] sm:text-5xl">{topic.name}</h1>
-        {topic.description && (
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{topic.description}</p>
-        )}
-        {topic.guide && (
-          <Link
-            to={topic.guide.to}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-          >
-            {topic.guide.label} <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        )}
+      <header className="mb-12 border-b border-gold/25 bg-secondary/40 bg-geometric">
+        <div className="container-page pt-14 pb-12 sm:pt-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <Link to="/topics" className="hover:text-foreground">
+              Topics
+            </Link>
+          </nav>
+          <h1 className="mt-4 font-display text-4xl leading-[1.1] sm:text-5xl">{topic.name}</h1>
+          {topic.description && (
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{topic.description}</p>
+          )}
+          {topic.guide && (
+            <Link
+              to={topic.guide.to}
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              {topic.guide.label} <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
+        </div>
       </header>
 
       <section className="container-page">
