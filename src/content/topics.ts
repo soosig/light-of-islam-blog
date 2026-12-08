@@ -65,6 +65,16 @@ export const TOPICS: TopicInfo[] = [
     description: "Worldviews that compete for the Muslim mind.",
   },
   {
+    slug: "reflections",
+    name: "Reflections & Diaries",
+    description: "Personal essays and diaries from the classroom and beyond.",
+  },
+  {
+    slug: "talks",
+    name: "Talks & Lectures",
+    description: "Episodes and talks from the YouTube channel.",
+  },
+  {
     slug: "warfare",
     name: "Spiritual Warfare",
     description: "The unseen battle for the believing heart.",

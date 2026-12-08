@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Send, Twitter, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Send, Twitter, Youtube } from "lucide-react";
 
 export function SocialIcon({
   label,
@@ -14,6 +14,8 @@ export function SocialIcon({
       return <Twitter className={className} aria-hidden />;
     case "Instagram":
       return <Instagram className={className} aria-hidden />;
+    case "LinkedIn":
+      return <Linkedin className={className} aria-hidden />;
     case "Facebook":
       return <Facebook className={className} aria-hidden />;
     default:

@@ -68,6 +68,15 @@ export function ArticleBody({ content, blocks }: { content: string; blocks?: Con
           components={{
             // The page title is the only h1.
             h1: ({ children }) => <h2>{children}</h2>,
+            img: ({ src, alt }) => (
+              <img
+                src={typeof src === "string" ? src : undefined}
+                alt={alt ?? ""}
+                loading="lazy"
+                decoding="async"
+                className="mx-auto my-8 h-auto max-w-full"
+              />
+            ),
             a: ({ href, children }) => {
               const external = !!href && /^https?:\/\//.test(href);
               return (
