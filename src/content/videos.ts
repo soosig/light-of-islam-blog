@@ -2,7 +2,19 @@
  * VIDEO LIBRARY
  * =============
  *
- * Every video on the site comes from this list. To add a video, copy one
+ * Videos come from two places:
+ *
+ * 1. The YouTube channel (automatic). Every time the site is built on
+ *    GitHub, it reads the channel's public feed (the 15 most recent uploads)
+ *    into src/content/youtube-feed.json. The site rebuilds itself once a day,
+ *    so new uploads appear without any change here. Each video's topic is
+ *    guessed from its title; set it yourself in `topicOverrides` below.
+ *
+ * 2. This list (manual). Use it for videos the feed doesn't include, such as
+ *    older uploads. Once the channel feed or this list has any real video,
+ *    the sample entries are hidden automatically.
+ *
+ * To add a video by hand, copy one
  * entry, fill it in, and put it anywhere in the list (the site sorts by date).
  * Nothing else in the site needs to change.
  *
@@ -36,6 +48,12 @@ export type Video = {
   date: string;
   sample?: boolean;
 };
+
+/** Topic for a channel video, by YouTube ID, e.g. { "abcdefghijk": "end-times" }. */
+export const topicOverrides: Record<string, string> = {};
+
+/** YouTube IDs of channel videos that should not appear on the site. */
+export const hiddenVideos: string[] = [];
 
 export const videos: Video[] = [
   {

@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild once a day so new YouTube uploads (and new database articles)
+  # appear on the site without a code change. 03:00 UTC = 08:00 in Pakistan.
+  schedule:
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
@@ -33,6 +37,11 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      # Reads the channel's public feed into src/content/youtube-feed.json.
+      # If YouTube is unreachable the build continues with the saved list.
+      - name: Fetch YouTube videos
+        run: node scripts/fetch-youtube-feed.mjs
 
       - name: Configure Pages
         id: pages
