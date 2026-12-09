@@ -1,176 +1,54 @@
-# The Light of Islam
-
-Create a modern, elegant, and responsive Islamic blog website called "The Light of Islam".
-
-Design Requirements
-
-Clean and professional design inspired by Islamic aesthetics.
-
-Color palette:
-
-Deep emerald green
-
-Gold accents
-
-White background
-
-Soft beige secondary tones
-
-Subtle Islamic geometric patterns in the background.
-
-Fully responsive for desktop, tablet, and mobile devices.
-
-Fast loading and SEO-friendly.
-
-Homepage
-
-Hero section with a beautiful Islamic quote from the Quran.
-
-Large featured article section.
-
-Latest blog posts grid.
-
-Popular categories section.
-
-Newsletter subscription form.
-
-Call-to-action encouraging visitors to learn about Islam.
-
-Navigation
-
-Home
-
-Blog
-
-Quran
-
-Hadith
-
-Islamic History
-
-Lifestyle
-
-About Us
-
-Contact
-
-Blog Features
-
-Search functionality.
-
-Category filtering.
-
-Tags for articles.
-
-Author profiles.
-
-Reading time indicator.
-
-Social sharing buttons.
-
-Related articles section.
-
-Categories
-
-Quran Tafsir
-
-Hadith Studies
-
-Islamic History
-
-Seerah of Prophet Muhammad ﷺ
-
-Islamic Finance
-
-Family & Relationships
-
-Personal Development
-
-Daily Islamic Reminders
-
-Quran Section
-
-Featured Quran verses.
-
-Verse of the Day widget.
-
-Tafsir articles.
-
-Quranic reflections.
-
-About Page
-
-Mission statement promoting authentic Islamic knowledge.
-
-Team member profiles.
-
-Website values and objectives.
-
-Contact Page
-
-Contact form.
-
-Email information.
-
-Social media links.
-
-Additional Features
-
-Dark mode toggle.
-
-Arabic typography support.
-
-Newsletter signup integration.
-
-Comment section for blog posts.
-
-SEO optimized article structure.
-
-Accessibility compliant design.
-
-Content Style
-
-Professional and trustworthy.
-
-Based on authentic Islamic sources.
-
-Educational and inspiring.
-
-Easy to read for both Muslims and non-Muslims.
-
-Tech Requirements
-
-Modern UI/UX.
-
-Smooth animations.
-
-Optimized performance.
-
-Clean code structure.
-
-Blog CMS support for easy content management.
-
-Generate the complete website with realistic sample content, Islamic imagery placeholders, and a polished production-ready appearance.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://light-of-islam-blog.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ca640f38-58ab-4fbd-90e0-3d0ae1ace3e1).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+# Hamza Nasir | Writings & Reflections
+
+The author site of Hamza Nasir: essays, study guides and a video library.
+
+**Live site:** https://soosig.github.io/light-of-islam-blog/
+
+## Stack
+
+- [TanStack Start](https://tanstack.com/start) (React 19) on Vite 7
+- Tailwind CSS 4 with shadcn/Radix components
+- Supabase (`public.posts` table) for most of the writings; config and
+  migrations are in `supabase/`
+- Hosted on GitHub Pages as a fully prerendered static site
+
+## Where the content lives
+
+| What | Where |
+| --- | --- |
+| Author bio, email, socials | `src/content/site.ts` |
+| Videos (full YouTube catalogue) | `src/content/youtube-feed.json`, `src/content/videos.ts` |
+| Essays imported from the old Wix blog | `src/content/wix-posts.json` |
+| Database articles | Supabase `posts` table, read at build time |
+| Older local articles | `src/lib/blog-data.ts` |
+| Images | `public/` and `src/assets/` |
+| Logo kit and brand guidelines | `brand-assets/` |
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need [Bun](https://bun.sh) and Node.js 22.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev        # dev server on http://localhost:8080
 ```
+
+The Supabase URL and publishable key are read from `.env`.
+
+## Building the static site
+
+```sh
+set -a; . ./.env; set +a
+GITHUB_PAGES=true npx vite build
+```
+
+This prerenders every page to `dist/client/`. Set `PAGES_BASE_PATH` to change
+the sub-path (default `/light-of-islam-blog/`).
+
+## Deploying
+
+`.github/workflows/deploy-pages.yml` builds and publishes the site to GitHub
+Pages on every push to `main`, and once a day at 03:00 UTC so new YouTube
+uploads and new database articles appear without a code change. The daily run
+also commits newly found videos back to `src/content/youtube-feed.json`.
+Pull requests run `.github/workflows/check.yml` (type check and build).

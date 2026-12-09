@@ -31,11 +31,6 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
 
-      # bun.lock points some packages at Lovable's private npm cache, which
-      # GitHub can't reach. Same versions and hashes, fetched from npmjs.
-      - name: Use the public npm registry
-        run: sed -i -E 's#https://[a-z0-9-]+-npm\.pkg\.dev/lovable-core-prod/sandbox-npm-cache/#https://registry.npmjs.org/#g' bun.lock
-
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
